@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>MiniMax H3 | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./h3-access.css">
+  <script type="module" src="./h3-access.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <a class="action action-secondary action-compact" href="./director.html" data-i18n="back">Back to Director</a>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option><option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page">
+    <div class="page-intro">
+      <h1>MiniMax H3</h1>
+      <p data-i18n="intro"></p>
+      <nav>
+        <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE" data-i18n="terms"></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://platform.minimax.io/h3-license" data-i18n="regions"></a>
+        <a id="email" data-i18n="email"></a>
+      </nav>
+    </div>
+    <div class="projects-layout">
+      <section class="app-panel">
+        <div class="panel-top">
+          <h2 id="heading" aria-live="polite"></h2>
+          <button type="button" class="action action-secondary action-compact" id="refresh" data-i18n="refresh"></button>
+        </div>
+        <p id="notice" role="status"></p>
+        <div id="steps" hidden>
+            <div id="job" role="status">
+              <h3 id="job-status"></h3>
+              <progress id="progress" max="1" value="0" aria-labelledby="job-status"></progress>
+              <p class="meta" id="current-file"></p>
+              <button type="button" class="action action-secondary" id="cancel" data-i18n="cancel"></button>
+              <a href="./director.html" id="finish" class="action action-primary" data-i18n="back"></a>
+            </div>
+            <form id="install">
+              <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE" rel="noopener noreferrer" target="_blank" data-i18n="terms"></a>
+              <label class="check"><input id="install-consent" type="checkbox" required autocomplete="off"><span data-i18n="installConsent"></span></label>
+              <div><button class="action action-primary" data-i18n="install"></button></div>
+            </form>
+        </div>
+      </section>
+      <aside class="app-panel">
+        <div class="panel-top"><h2 data-i18n="pack"></h2><strong id="size"></strong></div>
+        <p class="meta" data-i18n="presence"></p>
+        <ul id="files"></ul>
+        <h3 data-i18n="destination"></h3><p class="meta" id="destination"></p>
+        <details>
+          <summary data-i18n="revision"></summary>
+          <code id="revision"></code><code id="digest"></code>
+        </details>
+
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

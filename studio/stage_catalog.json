@@ -1,0 +1,836 @@
+[
+  {
+    "id": "script",
+    "name": {
+      "en": "Script & timing",
+      "uk": "Сценарій і таймкоди"
+    },
+    "description": {
+      "en": "Build the shot list before rendering.",
+      "uk": "Створює список шматків до початку генерації."
+    },
+    "sends": {
+      "en": "story and time spans",
+      "uk": "сценарій та часові межі"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "timed",
+        "name": {
+          "en": "Timed script",
+          "uk": "Сценарій із таймкодами"
+        },
+        "engine": "Studio · Python",
+        "description": {
+          "en": "Use the times and prompts you wrote.",
+          "uk": "Використовує вказані тобою таймкоди та промпти."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "ollama",
+        "name": {
+          "en": "Ollama · story to shots",
+          "uk": "Ollama · розкадрування"
+        },
+        "engine": "Ollama · Qwen2.5 7B",
+        "description": {
+          "en": "Draft actions and captions from a story; review before saving.",
+          "uk": "Розписує дії й репліки за сценарієм для перегляду перед збереженням."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "claude-api",
+        "name": {
+          "en": "Claude · Haiku",
+          "uk": "Claude · Haiku"
+        },
+        "engine": "Anthropic",
+        "description": {
+          "en": "Send the story and timed spans for a structured shot list.",
+          "uk": "Надсилає сценарій та часові межі для отримання списку шматків."
+        },
+        "mode": "commercial",
+        "source": "https://platform.claude.com/docs/en/api/messages"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Script & timing",
+          "uk": "Cog · Сценарій і таймкоди"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Run this stage on an authenticated Cog-compatible worker you control.",
+          "uk": "Виконує етап на твоєму сервері, сумісному з Cog."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      }
+    ]
+  },
+  {
+    "id": "guides",
+    "name": {
+      "en": "Reference frames",
+      "uk": "Опорні кадри"
+    },
+    "description": {
+      "en": "Choose the images that establish characters and framing.",
+      "uk": "Визначає вигляд персонажів і композицію кадру."
+    },
+    "sends": {
+      "en": "shot prompt, style and selected reference image",
+      "uk": "промпт шматка, стиль і вибране зображення"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "project-png",
+        "name": {
+          "en": "Project keyframes",
+          "uk": "Кадри з проєкту"
+        },
+        "engine": "Studio · PNG",
+        "description": {
+          "en": "Use the shot’s pinned project images. An empty opening uses text.",
+          "uk": "Бере зображення, закріплені за шматком. За відсутності першого кадру використовує текст."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "extract-png",
+        "name": {
+          "en": "Frame from a video",
+          "uk": "Кадр із відео"
+        },
+        "engine": "FFmpeg",
+        "description": {
+          "en": "Decode an exact frame from a project video for the opening shot.",
+          "uk": "Витягає вказаний кадр із відео проєкту для початку фільму."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "image-api",
+        "name": {
+          "en": "GPT Image · keyframe",
+          "uk": "GPT Image · опорний кадр"
+        },
+        "engine": "OpenAI Images",
+        "description": {
+          "en": "Generate an opening frame or edit an explicit shot reference.",
+          "uk": "Генерує початкове зображення або редагує явно вибраний референс."
+        },
+        "mode": "commercial",
+        "source": "https://developers.openai.com/api/docs/guides/image-generation/"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Reference frames",
+          "uk": "BentoML · Опорні кадри"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Run this stage on your authenticated BentoML-compatible service.",
+          "uk": "Виконує етап на твоєму сервері, сумісному з BentoML."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      }
+    ]
+  },
+  {
+    "id": "continuity",
+    "name": {
+      "en": "Shot joins",
+      "uk": "Стики шматків"
+    },
+    "description": {
+      "en": "Prepare the frame that connects one shot to the next.",
+      "uk": "Готує кадр, який з’єднує сусідні шматки."
+    },
+    "sends": {
+      "en": "the preceding shot’s closing PNG",
+      "uk": "останній PNG попереднього шматка"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "chain",
+        "name": {
+          "en": "Continue from the last frame",
+          "uk": "Продовжити з останнього кадру"
+        },
+        "engine": "Studio · FFmpeg",
+        "description": {
+          "en": "Start each unpinned shot with the previous take’s decoded ending.",
+          "uk": "Починає наступний шматок з останнього декодованого кадру попереднього дубля."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "pinned",
+        "name": {
+          "en": "Fixed start and end",
+          "uk": "Закріплені початок і кінець"
+        },
+        "engine": "Studio · PNG",
+        "description": {
+          "en": "Require an explicit first and last guide for each rendered shot.",
+          "uk": "Потребує закріплених першого й останнього кадрів для кожного нового дубля."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Exact guide",
+          "uk": "Cog · Точна копія кадру"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Return the previous ending PNG unchanged.",
+          "uk": "Повертає PNG останнього кадру для точного стику."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Decode & verify",
+          "uk": "BentoML · Перевірка пікселів стику"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Decode the boundary image and return a verified lossless PNG.",
+          "uk": "Декодує кадр стику й повертає перевірений PNG без втрат."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      }
+    ]
+  },
+  {
+    "id": "video",
+    "name": {
+      "en": "Shot animation",
+      "uk": "Анімація шматків"
+    },
+    "description": {
+      "en": "Generate motion, refine the latent and decode picture and sound.",
+      "uk": "Створює рух, уточнює зображення й декодує відео та звук."
+    },
+    "sends": {
+      "en": "shot prompt, style and up to two PNG guides",
+      "uk": "промпт, стиль та до двох опорних PNG"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "ltx-default",
+        "name": {
+          "en": "LTX 2.5 · Director",
+          "uk": "LTX 2.5 · режисер"
+        },
+        "engine": "ComfyUI · LTX 2.5",
+        "description": {
+          "en": "Two-pass LTX with optional first and last guides. Shorts render at 576 × 1024, other modes at 576 × 320.",
+          "uk": "Двопрохідний LTX із початковим і кінцевим кадрами за бажанням. Shorts — 576 × 1024, решта режимів — 576 × 320."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "ltx-custom",
+        "name": {
+          "en": "LTX 2.5 · saved workflow",
+          "uk": "LTX 2.5 · власний граф"
+        },
+        "engine": "ComfyUI · LTX 2.5",
+        "description": {
+          "en": "Use a named graph revision saved for a shot in native ComfyUI.",
+          "uk": "Використовує іменовану версію графа, закріплену за шматком у ComfyUI."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "ltx-api",
+        "name": {
+          "en": "LTX 2.5 Pro · hosted",
+          "uk": "LTX 2.5 Pro · хмарний"
+        },
+        "engine": "Lightricks",
+        "description": {
+          "en": "Generate a 6- or 8-second shot with optional start and end references.",
+          "uk": "Генерує 6 або 8 секунд руху з опційними опорними кадрами."
+        },
+        "mode": "commercial",
+        "source": "https://docs.ltx.io/models/ltx-2-5/"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Shot animation",
+          "uk": "Cog · Анімація шматків"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Run this stage on an authenticated Cog-compatible worker you control.",
+          "uk": "Виконує етап на твоєму сервері, сумісному з Cog."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      }
+    ]
+  },
+  {
+    "id": "voice",
+    "name": {
+      "en": "Dialogue & narration",
+      "uk": "Репліки й озвучка"
+    },
+    "description": {
+      "en": "Produce a timed dialogue track from shot captions or a recorded performance.",
+      "uk": "Створює синхронну доріжку з реплік або бере готовий акторський запис."
+    },
+    "sends": {
+      "en": "caption text and line timing",
+      "uk": "текст реплік та їхній таймінг"
+    },
+    "optional": true,
+    "templates": [
+      {
+        "id": "piper",
+        "name": {
+          "en": "Piper · film language",
+          "uk": "Piper · мовою фільму"
+        },
+        "engine": "Piper · ONNX",
+        "description": {
+          "en": "Choose a local voice for the film’s language and adjust its rate.",
+          "uk": "Вибери локальний голос для мови фільму й задай його темп."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "holos",
+        "name": {
+          "en": "HolosTTS · Ukrainian acting voices",
+          "uk": "HolosTTS · українські голоси"
+        },
+        "engine": "HolosTTS · ONNX",
+        "description": {
+          "en": "Choose an adult or child voice from the CC0 pack. Runs on CPU.",
+          "uk": "Дорослі й дитячий голоси з набору CC0. Працює на процесорі."
+        },
+        "mode": "local",
+        "source": "https://huggingface.co/patriotyk/HolosTTS"
+      },
+      {
+        "id": "supertonic",
+        "name": {
+          "en": "Supertonic 3 · expressive speech",
+          "uk": "Supertonic 3 · виразне мовлення"
+        },
+        "engine": "Supertonic 3 · ONNX",
+        "description": {
+          "en": "Multilingual speech with publisher presets and controls for laughter, sighs and breaths.",
+          "uk": "Багатомовна озвучка з голосами видавця, сміхом, зітханням та подихами."
+        },
+        "mode": "local",
+        "source": "https://huggingface.co/Supertone/supertonic-3"
+      },
+      {
+        "id": "import-voice",
+        "name": {
+          "en": "Recorded performance",
+          "uk": "Акторська озвучка"
+        },
+        "engine": "Studio · WAV/MP3",
+        "description": {
+          "en": "Use a timed recording from the project media library.",
+          "uk": "Бере готовий запис із медіатеки проєкту зі збереженням таймінгу."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "eleven-voice-api",
+        "name": {
+          "en": "ElevenLabs · Multilingual v2",
+          "uk": "ElevenLabs · Multilingual v2"
+        },
+        "engine": "ElevenLabs",
+        "description": {
+          "en": "Synthesize a timed line per caption; choose a voice ID.",
+          "uk": "Озвучує кожну репліку окремо. Можна ввести ID голосу."
+        },
+        "mode": "commercial",
+        "source": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert"
+      },
+      {
+        "id": "azure-api",
+        "name": {
+          "en": "Azure Speech · neural voices",
+          "uk": "Azure Speech · нейроголоси"
+        },
+        "engine": "Microsoft Azure",
+        "description": {
+          "en": "Use the film’s language, an Azure voice and the region of your resource.",
+          "uk": "Вибери голос Azure для мови фільму та регіон твого ресурсу."
+        },
+        "mode": "commercial",
+        "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech"
+      }
+    ]
+  },
+  {
+    "id": "music",
+    "name": {
+      "en": "Music",
+      "uk": "Музика"
+    },
+    "description": {
+      "en": "Create or import the score as a separate stem.",
+      "uk": "Створює або імпортує окрему музичну доріжку."
+    },
+    "sends": {
+      "en": "shot descriptions, style and duration",
+      "uk": "описи шматків, стиль і тривалість"
+    },
+    "optional": true,
+    "templates": [
+      {
+        "id": "original-score",
+        "name": {
+          "en": "Procedural cartoon score",
+          "uk": "Процедурна музика"
+        },
+        "engine": "Python · PCM",
+        "description": {
+          "en": "Compose an instrumental bed at the chosen tempo and mood.",
+          "uk": "Створює інструментальний супровід із вибраними темпом і настроєм."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "ace-step",
+        "name": {
+          "en": "ACE-Step 1.5 · instrumental",
+          "uk": "ACE-Step 1.5 · інструментал"
+        },
+        "engine": "ComfyUI · ACE-Step 1.5",
+        "description": {
+          "en": "Create a locally generated instrumental score from a music brief.",
+          "uk": "Генерує інструментальну музику за твоїм описом на цьому комп’ютері."
+        },
+        "mode": "local",
+        "source": "https://github.com/ace-step/ACE-Step-1.5"
+      },
+      {
+        "id": "import-music",
+        "name": {
+          "en": "Recorded score",
+          "uk": "Готова музична партія"
+        },
+        "engine": "Studio · WAV/MP3",
+        "description": {
+          "en": "Use an original or licensed project recording.",
+          "uk": "Використовує твій або ліцензований запис із медіатеки."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "eleven-music-api",
+        "name": {
+          "en": "Eleven Music · score",
+          "uk": "Eleven Music · партитура"
+        },
+        "engine": "ElevenLabs",
+        "description": {
+          "en": "Generate one instrumental score for the film’s duration.",
+          "uk": "Створює інструментальну партію за тривалістю фільму."
+        },
+        "mode": "commercial",
+        "source": "https://elevenlabs.io/docs/api-reference/music/compose"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Music",
+          "uk": "Cog · Музика"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Run this stage on an authenticated Cog-compatible worker you control.",
+          "uk": "Виконує етап на твоєму сервері, сумісному з Cog."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      }
+    ]
+  },
+  {
+    "id": "effects",
+    "name": {
+      "en": "Foley & effects",
+      "uk": "Шуми й ефекти"
+    },
+    "description": {
+      "en": "Place sound cues against the shot timeline.",
+      "uk": "Розставляє звукові події на таймлайні."
+    },
+    "sends": {
+      "en": "shot descriptions and duration",
+      "uk": "описи й тривалість шматків"
+    },
+    "optional": true,
+    "templates": [
+      {
+        "id": "synth-foley",
+        "name": {
+          "en": "Timed Foley cues",
+          "uk": "Синтез шумів за таймкодами"
+        },
+        "engine": "Python · PCM",
+        "description": {
+          "en": "Synthesize short steps, wind, water or accents against shot timing.",
+          "uk": "Синтезує кроки, вітер, воду чи акценти в межах шматка."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "import-effects",
+        "name": {
+          "en": "Foley recording",
+          "uk": "Готова шумова партія"
+        },
+        "engine": "Studio · WAV/MP3",
+        "description": {
+          "en": "Mix a timed sound-effects recording from project media.",
+          "uk": "Бере готову доріжку ефектів з медіатеки проєкту."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "eleven-effects-api",
+        "name": {
+          "en": "ElevenLabs · sound effects",
+          "uk": "ElevenLabs · шумові ефекти"
+        },
+        "engine": "ElevenLabs",
+        "description": {
+          "en": "Generate one timed sound event per shot prompt.",
+          "uk": "Створює окрему звукову подію за описом кожного шматка."
+        },
+        "mode": "commercial",
+        "source": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Foley & effects",
+          "uk": "BentoML · Шуми й ефекти"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Run this stage on your authenticated BentoML-compatible service.",
+          "uk": "Виконує етап на твоєму сервері, сумісному з BentoML."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      }
+    ]
+  },
+  {
+    "id": "mix",
+    "name": {
+      "en": "Audio mix & MP3",
+      "uk": "Зведення й MP3"
+    },
+    "description": {
+      "en": "Balance source audio, voices, music and Foley.",
+      "uk": "Зводить вихідний звук, голоси, музику та шуми."
+    },
+    "sends": {
+      "en": "source audio and enabled sound stems",
+      "uk": "вихідний звук і ввімкнені доріжки"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "source-audio",
+        "name": {
+          "en": "Original film audio",
+          "uk": "Вихідна фонограма"
+        },
+        "engine": "FFmpeg · AAC",
+        "description": {
+          "en": "Keep take audio and the soundtrack selected in the script panel.",
+          "uk": "Бере звук дублів та фонограму, вибрану в розділі сценарію."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "mix-stems",
+        "name": {
+          "en": "Stem mix & audio delivery",
+          "uk": "Зведення доріжок та експорт звуку"
+        },
+        "engine": "FFmpeg · PCM/MP3",
+        "description": {
+          "en": "Set stem gains and export the mix as WAV, MP3 or both.",
+          "uk": "Дозволяє задати гучність доріжок і зберігає WAV, MP3 або обидва."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Loudness mix",
+          "uk": "BentoML · Вирівнювання гучності"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Mix stems and target −16 LUFS and −1.5 dBTP.",
+          "uk": "Зводить доріжки з цільовими рівнями −16 LUFS та −1,5 dBTP."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Linear stem mix",
+          "uk": "Cog · Лінійне зведення"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Balance and sum the supplied stem tracks.",
+          "uk": "Зводить вибрані звукові доріжки."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      }
+    ]
+  },
+  {
+    "id": "captions",
+    "name": {
+      "en": "Subtitles",
+      "uk": "Субтитри"
+    },
+    "description": {
+      "en": "Place approved lines on the film timeline.",
+      "uk": "Розміщує затверджені репліки за таймкодами."
+    },
+    "sends": {
+      "en": "approved captions and timings",
+      "uk": "затверджені репліки й таймкоди"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "timed-srt",
+        "name": {
+          "en": "Burned captions + SRT",
+          "uk": "Вшиті субтитри та SRT"
+        },
+        "engine": "FFmpeg · SRT",
+        "description": {
+          "en": "Draw the shot captions on the video and keep a sidecar SRT.",
+          "uk": "Вбудовує титри в зображення та зберігає окремий SRT."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "embedded-srt",
+        "name": {
+          "en": "Switchable captions + SRT",
+          "uk": "Вимикні субтитри та SRT"
+        },
+        "engine": "FFmpeg · mov_text",
+        "description": {
+          "en": "Include a selectable MP4 text track and a separate SRT.",
+          "uk": "Додає до MP4 текстову доріжку, яку можна вимкнути, та окремий SRT."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Verbatim SRT",
+          "uk": "Cog · Дослівний SRT"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Emit the approved lines on their original shot timing.",
+          "uk": "Формує SRT з авторськими рядками і таймкодами."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Wrapped subtitles",
+          "uk": "BentoML · Читабельні переноси"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Wrap long captions at word boundaries while preserving their timings.",
+          "uk": "Переносить довгі рядки за словами, зберігаючи таймкоди."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      }
+    ]
+  },
+  {
+    "id": "export",
+    "name": {
+      "en": "Film assembly & encoding",
+      "uk": "Монтаж і кодування"
+    },
+    "description": {
+      "en": "Join the takes, synchronize audio and publish a new film revision.",
+      "uk": "Збирає дублі, синхронізує звук і зберігає нову версію фільму."
+    },
+    "sends": {
+      "en": "assembled video, audio and any captions",
+      "uk": "змонтоване відео зі звуком та субтитри"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "mp4",
+        "name": {
+          "en": "H.264 · 720p",
+          "uk": "H.264 · 720p"
+        },
+        "engine": "FFmpeg · H.264/AAC",
+        "description": {
+          "en": "1280 × 720 delivery at 24 fps.",
+          "uk": "Експорт 1280 × 720, 24 кадри/с."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "mp4-hq",
+        "name": {
+          "en": "H.264 · 1080p",
+          "uk": "H.264 · 1080p"
+        },
+        "engine": "FFmpeg · H.264/AAC",
+        "description": {
+          "en": "1920 × 1080 delivery from the same takes.",
+          "uk": "Експорт 1920 × 1080 з тих самих дублів."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Lossless remux",
+          "uk": "BentoML · Перепакування без втрат"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Remux the existing video and audio for fast-start playback.",
+          "uk": "Перепаковує готові потоки для швидкого початку перегляду."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · H.264 encode",
+          "uk": "Cog · Кодування H.264"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Re-encode for delivery at CRF 18.",
+          "uk": "Перекодовує відео для доставки з CRF 18."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      }
+    ]
+  },
+  {
+    "id": "qc",
+    "name": {
+      "en": "Frame & stream checks",
+      "uk": "Перевірка кадрів і доріжок"
+    },
+    "description": {
+      "en": "Check output timing, frame count and playable streams before delivery.",
+      "uk": "Перед видачею перевіряє тривалість, кількість кадрів та медіапотоки."
+    },
+    "sends": {
+      "en": "the complete assembled film",
+      "uk": "повний змонтований фільм"
+    },
+    "optional": false,
+    "templates": [
+      {
+        "id": "ffprobe",
+        "name": {
+          "en": "Stream and timing check",
+          "uk": "Перевірка тривалості й потоків"
+        },
+        "engine": "FFprobe",
+        "description": {
+          "en": "Check dimensions, timestamps and expected frame count.",
+          "uk": "Звіряє розмір, часові мітки та кількість кадрів."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "full-decode",
+        "name": {
+          "en": "Full frame decode",
+          "uk": "Декодування всіх кадрів"
+        },
+        "engine": "FFmpeg · FFprobe",
+        "description": {
+          "en": "Decode the complete output to catch damaged picture or sound.",
+          "uk": "Декодує весь фільм, щоб виявити пошкоджені відео чи звук."
+        },
+        "mode": "local"
+      },
+      {
+        "id": "cog-api",
+        "name": {
+          "en": "Cog · Frame count & rate",
+          "uk": "Cog · Кількість і частота кадрів"
+        },
+        "engine": "Cog",
+        "description": {
+          "en": "Count video frames and check the stream rate.",
+          "uk": "Звіряє кількість кадрів і частоту потоку."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/replicate/cog"
+      },
+      {
+        "id": "bento-api",
+        "name": {
+          "en": "BentoML · Full decode",
+          "uk": "BentoML · Повне декодування"
+        },
+        "engine": "BentoML",
+        "description": {
+          "en": "Decode picture and sound and validate the expected final frame count.",
+          "uk": "Декодує всі відео та звук і звіряє останній кадр."
+        },
+        "mode": "selfhost",
+        "source": "https://github.com/bentoml/BentoML"
+      }
+    ]
+  }
+]

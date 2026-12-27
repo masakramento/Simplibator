@@ -1,0 +1,152 @@
+{
+  "id": "parakeet-eu-cpu",
+  "name": "NVIDIA Parakeet TDT v3 Q4_K + Silero VAD",
+  "license": "CC-BY-4.0 · NVIDIA weights; MIT · ggml conversion, runtime and Silero VAD",
+  "release": "b5907",
+  "runtimeRevision": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec",
+  "modelRevision": "35156454d1a39de06863303dd209fd2bed6ee079",
+  "vadRevision": "9ffd54a1e1ee413ddf265af9913beaf518d1639b",
+  "archive": {
+    "name": "whisper-bin-x64.zip",
+    "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+    "bytes": 9168428,
+    "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b"
+  },
+  "files": [
+    {
+      "name": "ggml-parakeet-tdt-0.6b-v3-q4_k.bin",
+      "sha256": "8b205b8b39c6535e153de6fb11c51db46125d45c4f16ba496fe41a0fe71b885e",
+      "bytes": 415611879,
+      "url": "https://huggingface.co/ggml-org/parakeet-GGUF/resolve/35156454d1a39de06863303dd209fd2bed6ee079/ggml-parakeet-tdt-0.6b-v3-q4_k.bin"
+    },
+    {
+      "name": "ggml-silero-v6.2.0.bin",
+      "bytes": 885098,
+      "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987",
+      "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin"
+    },
+    {
+      "name": "whisper-cpp-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "name": "silero-vad-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/LICENSE",
+      "bytes": 1075,
+      "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+    },
+    {
+      "name": "NVIDIA-MODEL-CARD.md",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/README.md",
+      "bytes": 42888,
+      "sha256": "7a4306a43f395e3a716e77f1d81c03db18a0a355d7b566bb1d6307213ba0302b"
+    },
+    {
+      "name": "GGML-CONVERSION.md",
+      "url": "https://huggingface.co/ggml-org/parakeet-GGUF/resolve/35156454d1a39de06863303dd209fd2bed6ee079/README.md",
+      "bytes": 1064,
+      "sha256": "c66c5bc7439dc6b5f6283e411357557dfa3b18e25d7a326890e6564b76431401"
+    },
+    {
+      "name": "NVIDIA-CC-BY-4.0.txt",
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/CC-BY-4.0.txt",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    }
+  ],
+  "members": [
+    {
+      "member": "Release/ggml-base.dll",
+      "name": "ggml-base.dll",
+      "bytes": 730112,
+      "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0"
+    },
+    {
+      "member": "Release/ggml-cpu-alderlake.dll",
+      "name": "ggml-cpu-alderlake.dll",
+      "bytes": 1020928,
+      "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192"
+    },
+    {
+      "member": "Release/ggml-cpu-cannonlake.dll",
+      "name": "ggml-cpu-cannonlake.dll",
+      "bytes": 1064448,
+      "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1"
+    },
+    {
+      "member": "Release/ggml-cpu-cascadelake.dll",
+      "name": "ggml-cpu-cascadelake.dll",
+      "bytes": 1069056,
+      "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44"
+    },
+    {
+      "member": "Release/ggml-cpu-haswell.dll",
+      "name": "ggml-cpu-haswell.dll",
+      "bytes": 1021952,
+      "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412"
+    },
+    {
+      "member": "Release/ggml-cpu-icelake.dll",
+      "name": "ggml-cpu-icelake.dll",
+      "bytes": 1069056,
+      "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87"
+    },
+    {
+      "member": "Release/ggml-cpu-sandybridge.dll",
+      "name": "ggml-cpu-sandybridge.dll",
+      "bytes": 1051136,
+      "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4"
+    },
+    {
+      "member": "Release/ggml-cpu-skylakex.dll",
+      "name": "ggml-cpu-skylakex.dll",
+      "bytes": 1064448,
+      "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48"
+    },
+    {
+      "member": "Release/ggml-cpu-sse42.dll",
+      "name": "ggml-cpu-sse42.dll",
+      "bytes": 854016,
+      "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2"
+    },
+    {
+      "member": "Release/ggml-cpu-x64.dll",
+      "name": "ggml-cpu-x64.dll",
+      "bytes": 859136,
+      "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1"
+    },
+    {
+      "member": "Release/ggml.dll",
+      "name": "ggml.dll",
+      "bytes": 62464,
+      "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361"
+    },
+    {
+      "member": "Release/whisper.dll",
+      "name": "whisper.dll",
+      "bytes": 1315840,
+      "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79"
+    },
+    {
+      "name": "parakeet-cli.exe",
+      "member": "Release/parakeet-cli.exe",
+      "bytes": 392192,
+      "sha256": "a03ee67848417c9ccd216a07cb475b0d7e01a1ca79759ecb45208ae595993194"
+    },
+    {
+      "name": "parakeet.dll",
+      "member": "Release/parakeet.dll",
+      "bytes": 579072,
+      "sha256": "b6eee996231ea539416e252b84504930231d3dcf7a86df5d89e1ed25b3fd4dfa"
+    },
+    {
+      "name": "whisper-vad-speech-segments.exe",
+      "member": "Release/whisper-vad-speech-segments.exe",
+      "bytes": 382464,
+      "sha256": "8e7462518e4c4386ab593c13ea798ad8cbafe89b0198efc48219c33240592253"
+    }
+  ],
+  "sourceModelRevision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b"
+}

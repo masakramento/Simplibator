@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflows | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./workflows.css">
+  <link rel="stylesheet" href="./telegram-setup.css">
+  <script type="module" src="./workflows.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html#projects">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <a class="action action-secondary action-compact" href="/projects.html#projects" data-i18n="navigation.projects">Projects</a>
+      <a class="action action-secondary action-compact" href="/hub-videos.html" data-i18n="navigation.hub">Simplibator HUB · Phone</a>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select"><option value="en">English</option><option value="uk">Українська</option></select>
+    </div>
+  </header>
+  <main class="project-page wf-page">
+    <p id="wf-status" class="wf-warning" role="status" aria-live="polite"></p>
+    <div id="wf-content" class="wf-stack"></div>
+  </main>
+  <dialog id="wf-dialog" aria-labelledby="wf-name"><div class="wf-stack" id="wf-detail"></div></dialog>
+</body>
+</html>

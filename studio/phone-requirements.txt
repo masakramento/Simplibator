@@ -1,0 +1,4 @@
+# Optional phone transfer dependencies for the Studio Windows x64 CPython 3.13 runtime.
+# Existing runtime supplies psutil 7.2.2, cffi 2.1.1 and pycparser 3.12.
+cryptography==51.0.1 --hash=sha256:4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854
+segno==1.6.6 --hash=sha256:28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7

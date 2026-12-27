@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simplibator Studio · Майстерня</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/projects.html"><span class="logo" aria-hidden="true"><b></b><b></b><b></b></span>Simplibator Studio</a>
+    <span class="top-divider"></span>
+    <span class="project-label"><i data-icon="folder"></i> Локальний проєкт</span>
+    <a class="news-link" href="./assets.html" title="Імпортовані медіа проєкту"><i data-icon="box"></i><span>Медіа</span></a>
+    <a class="news-link" href="./rig.html" title="Створити / редагувати скелет"><i data-icon="motion"></i><span>Скелет</span></a>
+    <a class="news-link" href="./animations.html" title="Бібліотека анімацій"><i data-icon="film"></i><span>Анімації</span></a>
+    <a class="news-link" href="./effects.html" title="Редактор і прив’язки ефектів"><i data-icon="effects"></i><span>Ефекти</span></a>
+    <a class="news-link next" href="./news.html" title="Новини інструментів"><i data-icon="book"></i><span>Оновлення</span></a>
+    <button id="tools-button" class="head-button" type="button"><span class="online-dot"></span>Інструменти<i data-icon="sliders"></i></button>
+  </header>
+  <div class="layout">
+    <nav class="rail" aria-label="Етапи проєкту">
+      <div class="rail-label"><span>Етапи проєкту</span><i data-icon="layers"></i></div>
+      <div id="stages" class="stages"></div>
+    </nav>
+    <main id="main">
+      <div id="boot" role="status">Відкриваємо проєкт…</div>
+      <div id="workspace" hidden>
+        <div class="stage-header">
+          <div><div id="step-label" class="eyebrow"></div><h1 id="stage-title"></h1></div>
+          <div class="stage-actions"><a id="rig-stage-link" class="secondary" href="./rig.html" hidden><i data-icon="motion"></i>Скелет</a><a id="animation-stage-link" class="secondary" href="./animations.html" hidden>Бібліотека анімацій</a><a id="effects-stage-link" class="secondary" href="./effects.html" hidden>Редактор ефектів</a><button class="secondary" id="new-asset" type="button"><i data-icon="plus"></i><span>Новий об’єкт</span></button></div>
+        </div>
+        <div class="canvas-grid">
+          <div class="work-column">
+            <section class="preview-card panel" aria-label="Перегляд версії">
+              <div class="preview-head">
+                <span class="surface-label"><i data-icon="frame"></i>Перегляд</span>
+                <div class="preview-tools">
+                  <button id="compare" class="icon-button" type="button" title="Порівняти з поточною версією" aria-label="Порівняти з поточною версією"><i data-icon="compare"></i></button>
+                  <button id="expand" class="icon-button" type="button" title="На весь екран" aria-label="На весь екран"><i data-icon="expand"></i></button>
+                </div>
+              </div>
+              <div id="viewer" class="viewer"></div>
+              <div class="asset-strip">
+                <div class="asset-mark"><i data-icon="box"></i></div>
+                <div class="asset-picker"><label for="assets">Об’єкт у роботі</label><select id="assets" aria-label="Вибрати об’єкт"></select></div>
+                <a id="file-link" class="icon-button" title="Відкрити файл" aria-label="Відкрити файл" target="_blank" rel="noopener"><i data-icon="open"></i></a>
+              </div>
+            </section>
+            <section class="composer panel">
+              <div class="composer-title"><h2><i data-icon="spark"></i>Творчий запит</h2>
+                <div class="mode-switch" aria-label="Спосіб обробки">
+                  <span class="chosen"><span class="online-dot"></span>Локально</span>
+                  <button type="button" id="cloud-info">Хмара</button>
+                </div>
+              </div>
+              <form id="command-form">
+                <label class="sr" for="prompt">Текст запиту або нотатки</label>
+                <textarea id="prompt" rows="2" maxlength="4000" placeholder="Опишіть, що хочете створити…"></textarea>
+                <fieldset id="video-options" class="video-options" hidden>
+                  <legend id="video-options-title">LTX 2.5 settings</legend>
+                  <label><span id="video-preset-label">Motion preset</span><select id="video-preset"></select></label>
+                  <label><span id="video-first-frame-label">First frame</span><select id="video-first-frame"></select></label>
+                  <p class="hint" id="video-options-hint"></p>
+                  <div class="video-media-actions">
+                    <a href="./assets.html" id="video-import">Import a PNG</a>
+                    <button class="text-btn" type="button" id="video-reload">Refresh images</button>
+                  </div>
+                </fieldset>
+                <div class="send-row">
+                  <div class="action-picker"><label class="sr" for="action">Дія</label><select id="action"></select></div>
+                  <button type="submit" class="primary" id="submit"><span id="submit-label">Створити</span><i data-icon="arrow"></i></button>
+                </div>
+              </form>
+              <p id="action-hint" class="hint" hidden></p>
+            </section>
+          </div>
+          <aside class="history panel">
+            <div class="history-heading"><h2><i data-icon="history"></i>Історія версій</h2><span id="history-count" class="count"></span></div>
+            <div id="versions"></div>
+            <div id="version-info" class="version-info"></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" id="close-dialog" aria-label="Закрити" class="icon-button"><i data-icon="close"></i></button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>

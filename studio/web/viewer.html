@@ -1,0 +1,9 @@
+<!doctype html><html lang="uk"><meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Огляд 3D-сцени</title><style>html,body,model-viewer{width:100%;height:100%;margin:0}body{background:radial-gradient(ellipse at center,#66786c,#313e3a);color:white;font:14px system-ui}model-viewer{outline:none;--poster-color:transparent}#animation-ui{position:absolute;inset:auto 12px 12px;display:flex;gap:8px;justify-content:center}#animation-ui[hidden]{display:none}#animation-ui button,#animation-ui select{background:#262932;border:1px solid #555b67;color:white;border-radius:7px;padding:6px 8px;max-width:70%}</style>
+<script type="module" src="./vendor/model-viewer.min.js"></script>
+<model-viewer id="scene" alt="Тривимірна модель" camera-controls touch-action="pan-y" interaction-prompt="auto" camera-orbit="38deg 65deg auto" shadow-intensity=".75" exposure="1.05"></model-viewer>
+<div id="animation-ui" hidden><select id="animation-name" aria-label="Анімація моделі"></select><button id="animation-play">Пуск</button></div>
+<script type="module" src="./viewer.js"></script></html>

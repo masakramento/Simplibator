@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <script type="module" src="./projects.mjs"></script>
+  <script type="module" src="./welcome.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html" aria-current="page">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <a class="action action-workspace action-compact" href="/workflows.html" data-i18n="navigation.workflows">Workflows</a>
+      <a class="action action-secondary action-compact" href="/hub-videos.html" data-i18n="navigation.hub">Simplibator HUB · Phone</a>
+      <span class="local-status" data-i18n="navigation.local">Local storage</span>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option>
+        <option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-i18n="projects.title">Projects</h1>
+      <p data-i18n="projects.description">Make films and games with assets saved on this computer.</p>
+      <p><a target="_blank" rel="noopener noreferrer" href="https://simplibator.com/" data-i18n="hub.registration">Register with Simplibator HUB before productive use.</a></p>
+      <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE" data-i18n="h3.notice">Check MiniMax H3 license before download or use.</a>
+    </section>
+    <div class="projects-layout">
+      <section class="app-panel library-panel" aria-labelledby="library-title">
+        <div class="panel-top">
+          <div class="panel-heading">
+            <h2 id="library-title" data-i18n="projects.library">My projects</h2>
+            <p id="project-count"></p>
+          </div>
+          <label class="sr" for="project-search" data-i18n="projects.search">Search projects</label>
+          <input id="project-search" type="search" maxlength="100" placeholder="Search projects" data-i18n-placeholder="projects.search" disabled>
+        </div>
+        <div class="panel-state">
+          <p id="projects-status" class="status-text" role="status" aria-live="polite"></p>
+          <button class="action action-secondary action-compact" id="retry-projects" type="button" data-i18n="action.retry" hidden>Try again</button>
+        </div>
+        <ul class="project-list" id="project-list"></ul>
+      </section>
+      <aside class="app-panel create-panel" aria-labelledby="create-title">
+        <h2 id="create-title" data-i18n="projects.create">Create a project</h2>
+        <form id="create-project" class="form-stack">
+          <label class="field-label" for="project-name" data-i18n="projects.name">Project name</label>
+          <input id="project-name" name="name" type="text" maxlength="100" autocomplete="off" placeholder="Name your project" data-i18n-placeholder="projects.namePlaceholder" required>
+          <fieldset id="project-type">
+            <legend data-i18n="projects.type">Project type</legend>
+            <label class="kind-choice">
+              <input type="radio" name="kind" value="film" checked>
+              <span class="choice-symbol kind-film" aria-hidden="true"></span>
+              <span><strong data-i18n="project.film">Film</strong><small data-i18n="projects.filmDescription">Scenes, references and sound</small></span>
+            </label>
+            <label class="kind-choice">
+              <input type="radio" name="kind" value="game">
+              <span class="choice-symbol kind-game" aria-hidden="true"></span>
+              <span><strong data-i18n="project.game">Game</strong><small data-i18n="projects.gameDescription">Worlds, characters and assets</small></span>
+            </label>
+          </fieldset>
+          <p id="create-status" class="status-text form-status" role="status" aria-live="polite"></p>
+          <button class="action action-primary" id="create-submit" type="submit" data-i18n="projects.createAction" disabled>Create project</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

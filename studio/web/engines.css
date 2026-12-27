@@ -1,0 +1,77 @@
+.engine-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.engine-catalog { display: grid; gap: 16px; }
+.engine-grid, .engine-actions, .engine-issues, .engine-variants {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.engine-tool {
+  min-width: 0;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.engine-tool h3, .engine-action-title { margin-bottom: 5px; }
+.engine-detail, .engine-issues, .engine-variants {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.engine-status { color: var(--muted); font-size: 13px; font-weight: 630; }
+.engine-status[data-state="responding"], .engine-status[data-state="available"] { color: #a7e0bf; }
+.engine-status[data-state="blocked"] { color: #ffce91; }
+
+.engine-action, .engine-model {
+  display: grid;
+  grid-template-columns: minmax(155px, .7fr) minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 6px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.engine-action:first-child, .engine-model:first-child { margin-top: 5px; }
+.engine-action:last-child, .engine-model:last-child { padding-bottom: 0; border-bottom: 0; }
+.engine-issues { margin-top: 4px; }
+.engine-action-details, .engine-roles { grid-column: 2; }
+.engine-action-details, .engine-role-details { min-width: 0; }
+.engine-roles { min-width: 0; }
+.engine-role-details + .engine-role-details { margin-top: 5px; }
+.engine-details summary {
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+}
+.engine-variants li { margin: 6px 0 0 15px; }
+.engine-details dl {
+  margin: 6px 0 0;
+  padding-left: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.engine-details dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.engine-details code { font-size: 12px; }
+.engine-verified { color: #a7e0bf; }
+
+@media (max-width: 600px) {
+  .engine-action, .engine-model { grid-template-columns: minmax(0, 1fr); }
+  .engine-action-details, .engine-roles { grid-column: 1; }
+}

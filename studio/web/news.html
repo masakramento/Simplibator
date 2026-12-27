@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новини інструментів · Студія</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0d1119; --paper:#151c29; --ink:#edf2fb; --muted:#b0bdd2; --rule:#344158; --accent:#a8b7ff; font-family:Inter,"Segoe UI",Arial,sans-serif }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--bg); }
+    main { max-width:1030px; margin:auto; padding:28px clamp(20px,5vw,74px) 65px; }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-bottom:18px; border-bottom:1px solid var(--rule); font-size:.92rem; }
+    a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:4px; }
+    a:hover { color:white; }
+    a:focus-visible { outline:2px solid white; outline-offset:5px; }
+    nav a { color:var(--ink); }
+    time,.date { color:var(--muted); font-variant-numeric:tabular-nums; }
+    header { padding:clamp(34px,6vw,68px) 0 30px; }
+    h1 { margin:0 0 14px; font-size:clamp(2.3rem,6vw,4.7rem); line-height:1.02; letter-spacing:-.048em; font-weight:640; }
+    .intro { max-width:630px; margin:0; font-size:1.12rem; color:var(--muted); line-height:1.55; }
+    .feature { background:linear-gradient(120deg,#332749,#272333 68%); padding:clamp(22px,4.5vw,44px); border:1px solid #51425f; border-radius:20px; }
+    .feature small { font-size:.87rem; color:var(--accent); letter-spacing:.02em; }
+    h2 { font-size:1.45rem; font-weight:620; margin:0 0 10px; line-height:1.22; letter-spacing:-.02em; }
+    .feature h2 { font-size:clamp(1.65rem,4vw,2.75rem); max-width:690px; margin:12px 0 15px; }
+    p { margin:8px 0; font-size:1rem; line-height:1.6; color:var(--muted); }
+    .links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:.91rem; }
+    .entries { margin-top:20px; }
+    .entries article { display:grid; grid-template-columns:minmax(128px,1fr) 4fr; gap:12px 24px; padding:24px 0; border-bottom:1px solid var(--rule); }
+    .date { font-size:.87rem; padding-top:3px; line-height:1.55; }
+    .date strong { display:block; font-size:1rem; color:var(--accent); font-weight:600; }
+    @media(max-width:600px) { main{padding:20px 18px 36px} .entries article{grid-template-columns:1fr} .date strong{display:inline; margin-right:.65rem} nav{font-size:.82rem} }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Навігація"><a href="./">← До майстерні</a><time datetime="2026-11-18">18 листопада 2026</time></nav>
+  <header>
+    <h1>Новини інструментів</h1>
+    <p class="intro">Що змінилося для катсцен, монтажу й ігрових збірок на Windows із RTX 5060 Ti.</p>
+  </header>
+  <article class="feature">
+    <small>Blender + LTX 2.5</small>
+    <h2>Один рух камери від чернетки до катсцени</h2>
+    <p>У схемі Layout to Render камера й об’єкти рухаються за анімацією з Blender. Художній варіант першого кадру задає вигляд сцени. Так можна поставити проліт над містком у простій 3D-сцені, а потім випробувати кілька стилів на тому самому русі.</p>
+    <p>Для цього експерименту потрібні базові ваги LTX 2.5 та окремий адаптер Layout to Render. Опублікована схема ComfyUI виводить кліп без звуку. Швидкість цього процесу на нашій карті ще треба виміряти.</p>
+    <div class="links"><a href="https://docs.ltx.io/open-source-model/vfx-post-production/layout-to-render/">Схема Lightricks</a><a href="https://huggingface.co/Lightricks/LTX-2.5">Доступ до базових ваг</a><a href="https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render">Адаптер</a></div>
+  </article>
+  <section class="entries" aria-label="Новини за датою">
+    <article><div class="date"><strong>NVIDIA</strong><time datetime="2026-11-12">12 листопада</time></div><div>
+      <h2>Драйвер для прев’ю Blender 5.3</h2>
+      <p>Studio Driver 621.24 підтримує настільну RTX 5060 Ti та DLSS 4.5 Ray Reconstruction у Blender 5.3. Для майстерні показовий тест — порівняти чистоту картинки й плавність руху у вікні 3D-сцени. Прискорення фінального рендера на цій карті окремо не вимірювалося.</p>
+      <div class="links"><a href="https://www.nvidia.com/en-us/geforce/drivers/details/285317/">Нотатки до драйвера NVIDIA</a></div></div></article>
+    <article><div class="date"><strong>Blender</strong><time datetime="2026-11-10">10 листопада</time></div><div>
+      <h2>Монтаж планів у Blender 5.3</h2>
+      <p>Під час рипл-монтажу сусідні кліпи зсуваються разом із правкою. З’явилася початкова підтримка обміну таймлайнами через OpenTimelineIO. Для збірки катсцени це дає конкретний тест — перенести три плани з одного редактора в інший і звірити точки склейки.</p>
+      <div class="links"><a href="https://www.blender.org/press/blender-5-3-release/">Анонс Blender Foundation</a></div></div></article>
+    <article><div class="date"><strong>ComfyUI</strong><time datetime="2026-11-10">10 листопада</time></div><div>
+      <h2>Обробка зображень з урахуванням вільної пам’яті</h2>
+      <p>У 0.45.0 декодер SeedVR2 підбирає розмір порції даних за обсягом вільної пам’яті. Це цікаво для майбутнього збільшення роздільності готових кадрів. Для відеогенерації LTX 2.5 діє окрема схема керування пам’яттю.</p>
+      <div class="links"><a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.45.0">Реліз ComfyUI 0.45.0</a></div></div></article>
+    <article><div class="date"><strong>LTX API</strong><time datetime="2026-11-10">10 листопада</time></div><div>
+      <h2>Маска переднього плану для композитингу</h2>
+      <p>Хмарний Alpha Gen повертає маску та копію відео ProRes 4444 із прозорістю. Це дозволяє, наприклад, вирізати персонажа з готового відео й поставити його поверх іншого тла. Того самого дня LTX відкрила хмарне збільшення роздільності до 8K.</p>
+      <div class="links"><a href="https://docs.ltx.io/changelog/2026/11/10">Журнал LTX API</a></div></div></article>
+    <article><div class="date"><strong>Godot</strong><time datetime="2026-11-09">9 листопада</time></div><div>
+      <h2>Виправлення ключів анімації у 4.8 beta 3</h2>
+      <p>Godot виправив випадкове автоматичне додавання ключів до неактивної анімації. Версія 4.8 проходить бета-тестування. Для ігрового проєкту Студії стабільною основою є 4.7.2.</p>
+      <div class="links"><a href="https://godotengine.org/article/dev-snapshot-godot-4-8-beta-3/">Зміни в бета-версії</a><a href="https://godotengine.org/download/archive/">Статуси релізів</a></div></div></article>
+    <article><div class="date"><strong>Ollama</strong><time datetime="2026-11-09">9 листопада</time></div><div>
+      <h2>Передбачувана поведінка довгих запитів</h2>
+      <p>У 0.40.16 сумісний інтерфейс Responses враховує параметр обрізання тексту, а за замовчуванням перестав мовчки відкидати його частину. Для локального чату з довгою історією це важливо під час вибору API. Рідний API Ollama також підтримує відповіді за JSON-схемою для команд редактора.</p>
+      <div class="links"><a href="https://github.com/ollama/ollama/releases/tag/v0.40.16">Реліз Ollama</a><a href="https://docs.ollama.com/capabilities/structured-outputs">Структуровані відповіді</a></div></div></article>
+    <article><div class="date"><strong>FFmpeg</strong><time datetime="2026-09-18">18 вересня</time></div><div>
+      <h2>Стабільна гілка для відеоекспорту</h2>
+      <p>FFmpeg 9.0.2 — випуск із виправленнями у гілці 9.0. Для локального експорту Студії доречна перевірка готового MP4 за фактичним кодеком, розмірами кадру й тривалістю через ffprobe.</p>
+      <div class="links"><a href="https://ffmpeg.org/download.html#releases">Релізи FFmpeg</a></div></div></article>
+  </section>
+</main>
+</body>
+</html>

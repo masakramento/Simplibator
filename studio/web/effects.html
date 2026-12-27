@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ефекти · Simplibator Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./effects.css">
+  <script type="module" src="./effects.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/projects.html"><span class="logo" aria-hidden="true"><b></b><b></b><b></b></span>Simplibator Studio</a>
+    <a class="news-link" href="./">← До майстерні</a>
+  </header>
+  <main class="effects-page">
+    <div class="stage-header">
+      <div><h1>Ефекти</h1><p class="effects-lead">Поставте ефект на карту або закріпіть його на об’єкті чи персонажі.</p></div>
+      <button class="primary" id="fx-save">Зберегти версію</button>
+    </div>
+    <div class="fx-workspace">
+      <section class="panel fx-preview" aria-label="Перегляд ефекту">
+        <div class="fx-preview-bar">
+          <div><h2>Перегляд сцени</h2><span id="fx-live-target"></span></div>
+          <button class="secondary" id="fx-pause" type="button" aria-pressed="false">Призупинити</button>
+        </div>
+        <canvas id="fx-picture" width="850" height="460" role="img" aria-label="Сцена містка з об’єктами, двома персонажами й вибраним ефектом"></canvas>
+        <div class="fx-rehearse">
+          <label for="fx-position">Рух героя</label>
+          <input id="fx-position" type="range" min="-3.4" max="3.4" value="-2.6" step=".02">
+        </div>
+      </section>
+      <section class="panel fx-form" aria-label="Налаштування ефекту">
+        <div class="fx-library">
+          <label for="fx-library">Збережені ефекти</label>
+          <select id="fx-library"><option value="">Новий ефект</option></select>
+          <button id="fx-new" class="secondary" type="button">＋ Створити ефект</button>
+        </div>
+        <div class="fx-properties">
+          <label>Назва <input id="fx-name" maxlength="100" required></label>
+          <div class="fx-columns">
+            <label>Тип <select id="fx-preset">
+              <option value="fireflies">Світляки</option>
+              <option value="sparks">Іскри</option>
+              <option value="aura">Аура</option>
+            </select></label>
+            <label>Колір <input id="fx-color" type="color"></label>
+          </div>
+          <label>Розмір <output id="fx-size-label" for="fx-size"></output><input id="fx-size" type="range" min=".1" max="3" step=".05"></label>
+          <label>Кількість частинок <output id="fx-rate-label" for="fx-rate"></output><input id="fx-rate" type="range" min="1" max="100" step="1"></label>
+          <label class="fx-check"><input id="fx-enabled" type="checkbox"> Ефект увімкнено</label>
+        </div>
+        <div class="fx-properties">
+          <h2>Прив’язка</h2>
+          <div class="fx-columns">
+            <label>Ціль <select id="fx-target">
+              <option value="map">Карта</option><option value="object">Об’єкт</option><option value="character">Персонаж</option>
+            </select></label>
+            <label>Екземпляр <select id="fx-instance"></select></label>
+          </div>
+          <label id="fx-bone-field" hidden>Кістка <select id="fx-bone">
+            <option value="">Корінь персонажа</option><option value="head">Голова</option><option value="right_hand">Права рука</option>
+          </select></label>
+          <div class="fx-three" aria-label="Локальне зміщення у метрах">
+            <label>X, м <input id="fx-x" type="number" min="-5" max="5" step="any" required></label>
+            <label>Y, м <input id="fx-y" type="number" min="-5" max="5" step="any" required></label>
+            <label>Z, м <input id="fx-z" type="number" min="-5" max="5" step="any" required></label>
+          </div>
+        </div>
+      </section>
+      <section class="panel fx-session" aria-label="Версії та експорт">
+        <h2>Версії та експорт</h2>
+        <p id="fx-state" aria-live="polite">Завантажуємо бібліотеку…</p>
+        <div class="fx-version-list" id="fx-history"></div>
+        <button class="secondary" id="fx-export" type="button">Завантажити проєкт Godot</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

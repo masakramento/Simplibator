@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film Director | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./director.css">
+  <link rel="stylesheet" href="./stage-control.css">
+  <link rel="stylesheet" href="./film-casting.css">
+  <link rel="stylesheet" href="./film-profiles.css">
+  <link rel="stylesheet" href="./film-direction.css">
+  <link rel="stylesheet" href="./director-review.css">
+  <script type="module" src="./director.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <a id="library-link" href="/workflows.html" class="action action-workspace action-compact" data-i18n="navigation.workflows">Workflows</a>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select"><option value="en">English</option><option value="uk">Українська</option></select>
+    </div>
+  </header>
+  <main class="project-page director-page">
+    <nav class="crumbs" aria-label="Project navigation">
+      <a href="/projects.html" data-i18n="navigation.projects">Projects</a><span aria-hidden="true">/</span>
+      <a href="./film.html" id="film-name"></a>
+    </nav>
+    <div class="director-heading">
+      <div>
+        <span class="director-kicker" id="director-engine">LTX 2.5 / 24 fps</span>
+        <h1 data-i18n="director.title">Film Director</h1>
+        <p data-i18n="director.desc">Turn a timed script into a film. Preview the joins and refine one shot at a time.</p>
+      </div>
+      <div class="director-actions"><a href="./characters.html" class="action action-secondary" data-i18n="director.characters">Characters &amp; LoRA</a>
+        <a href="./h3-access.html" class="action action-secondary" data-i18n="director.h3Setup">Set up MiniMax H3</a>
+        <a href="./publishing.html" class="action action-secondary" data-i18n="social.open">Publishing</a>
+        <a href="#film-casting" id="casting-link" class="action action-secondary" data-i18n="director.casting">Character voices</a>
+        <a href="./assets.html" id="media-link" class="action action-secondary" data-i18n="project.media" hidden>Media library</a></div>
+    </div>
+    <p id="notice" class="director-notice" role="status" aria-live="polite"></p>
+    <div id="director" hidden>
+      <section id="direction-panel" class="app-panel director-panel" aria-labelledby="direction-heading">
+        <h2 id="direction-heading">Production mode</h2>
+        <div id="direction-modes" class="direction-modes" role="group"></div>
+        <p id="direction-description"></p>
+        <div id="direction-options" class="direction-options"></div>
+        <p id="direction-current" class="field-help" hidden></p>
+        <section id="clip-audio-panel" hidden aria-label="Music video recording"></section>
+      </section>
+      <dialog id="direction-consent" class="stage-dialog" aria-labelledby="direction-consent-title">
+        <h2 id="direction-consent-title">Review the Codex request</h2>
+        <div id="direction-consent-body"></div>
+      </dialog>
+      <details class="app-panel director-panel" id="script-panel" open>
+        <summary data-i18n="director.script">Script &amp; look</summary>
+        <div class="script-fields">
+          <label><span data-i18n="director.name">Film title</span><input id="title" maxlength="100"></label>
+          <label><span data-i18n="director.look">Shared look and characters</span><textarea id="style" maxlength="1300" rows="2"></textarea></label>
+          <label><span data-i18n="director.inputMode">Script input</span><select id="mode">
+            <option value="timed" data-i18n="director.timed">Timed script</option>
+            <option value="story" data-i18n="director.story">Story to timed prompts</option>
+          </select></label>
+          <div class="duration-fields" id="story-controls" hidden>
+            <label><span data-i18n="director.seconds">Film length (s)</span><input type="number" id="duration" min="1" max="600" value="60"></label>
+            <label><span data-i18n="director.average">Shot length (s)</span><input type="number" id="shot-seconds" min="1" max="8" value="5"></label>
+          </div>
+          <p id="script-help" class="field-help"></p>
+          <label><span class="sr" data-i18n="director.scriptInput">Screenplay input</span><textarea id="script" rows="5" maxlength="200000" spellcheck="false"></textarea></label>
+          <div class="director-actions">
+            <button type="button" class="action action-secondary" id="plan" data-i18n="director.build">Build shot list</button>
+            <a href="./assets.html" data-i18n="director.import">Import frames and soundtrack</a>
+          </div>
+          <div class="duration-fields" id="soundtrack-fields">
+            <label><span data-i18n="director.soundtrack">Soundtrack</span><select id="soundtrack"></select></label>
+            <label><span data-i18n="director.gain">Soundtrack volume (%)</span><input type="number" id="soundtrack-gain" min="0" max="100" value="50"></label>
+          </div>
+        </div>
+      </details>
+
+      <section class="app-panel director-panel stage-panel" id="production-stages" aria-labelledby="stages-title">
+        <div class="stage-heading"><h2 id="stages-title">Production stages</h2><span id="stage-overview"></span></div>
+        <div class="film-language"><label><span id="film-language-label">Film language</span><select id="film-language"></select></label>
+          <button type="button" class="action action-secondary" id="film-voice-choices">Choose a voice</button>
+          <button type="button" class="action action-secondary" id="translate-dialogue">Translate dialogue</button>
+          <p class="stage-note" id="film-language-status" role="status"></p></div>
+        <div id="stage-list" class="stage-list"></div>
+        <details id="stage-evidence" hidden><summary id="stage-evidence-title">Last export</summary><div id="stage-evidence-body"></div></details>
+      </section>
+      <details class="app-panel director-panel" id="cast-panel"><summary data-i18n="director.casting">Character voices</summary><div id="film-casting"></div></details>
+      <dialog id="stage-dialog" class="stage-dialog" aria-labelledby="stage-dialog-title">
+        <header class="stage-heading"><div><h2 id="stage-dialog-title"></h2><p id="stage-description"></p></div><button type="button" class="stage-close" id="stage-close" aria-label="Close">×</button></header>
+        <div class="stage-tabs" role="group"><button type="button" id="tab-templates"></button><button type="button" id="tab-instruction"></button></div>
+        <section id="stage-templates"><div id="stage-cards"></div><div id="stage-options"></div><div id="stage-hardware" hidden></div><div id="stage-planner" hidden></div><div id="stage-connection"></div><div id="stage-tools"></div><div id="stage-graph" hidden></div><div id="stage-music-graph" hidden></div></section>
+        <section id="stage-instruction" hidden></section>
+        <p id="stage-message" role="status"></p>
+        <footer class="stage-footer"><label id="stage-switch"><input type="checkbox" id="stage-enabled"><span></span></label><button type="button" class="action action-primary" id="stage-apply"></button></footer>
+      </dialog>
+      <dialog id="stage-consent" class="stage-dialog" aria-labelledby="consent-title"><h2 id="consent-title"></h2><div id="consent-body"></div></dialog>
+      <dialog id="dialogue-preview" class="stage-dialog" aria-labelledby="dialogue-title"><h2 id="dialogue-title">Review dialogue</h2><div id="dialogue-lines"></div><div class="stage-buttons"><button type="button" class="action action-secondary" id="dialogue-cancel">Cancel</button><button type="button" class="action action-primary" id="dialogue-save">Save translated lines</button></div><p id="dialogue-message" role="status"></p></dialog>
+      <section class="app-panel director-panel director-queue" aria-labelledby="job-title">
+        <div class="queue-info"><h2 id="job-title" data-i18n="director.queue">Production</h2><p id="progress"></p><progress id="progress-bar" max="100" value="0"></progress></div>
+        <div class="director-actions">
+          <button type="button" class="action action-secondary" id="save" data-i18n="director.save">Save plan</button>
+          <button type="button" class="action action-primary" id="generate" data-i18n="director.generate">Generate &amp; assemble</button>
+          <a id="publish-next" class="action action-secondary" data-i18n="social.after" hidden>Publish after export</a>
+          <button type="button" class="action action-secondary" id="pause" data-i18n="director.pause" hidden>Pause after this shot</button>
+          <button type="button" class="action action-secondary" id="export" data-i18n="director.export">Assemble saved takes</button>
+          <a href="#finished" class="action action-secondary" id="go-to-result" data-i18n="director.watch" hidden>Watch the film</a>
+        </div>
+      </section>
+
+      <section class="app-panel director-panel" id="production-review" aria-label="Production review"></section>
+      <div class="director-grid">
+        <section class="app-panel director-panel sequence-pane">
+          <h2 data-i18n="director.timeline">Shot timeline</h2>
+          <p id="plan-total" class="field-help"></p>
+          <ol class="director-timeline" id="shots"></ol>
+        </section>
+
+        <section class="app-panel director-panel" id="shot-editor" hidden>
+          <div class="inspector-heading">
+            <h2 id="shot-title"></h2>
+            <label><span data-i18n="director.take">Saved take</span><select id="takes"></select></label>
+            <button type="button" class="action action-secondary" id="shot-drafts" aria-expanded="false" aria-controls="shot-draft-panel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M5 6V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2"/><rect x="2" y="7" width="20" height="14" rx="3"/>
+                <path d="m10 11 5 3-5 3z" fill="currentColor" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="director.drafts.title">Drafts</span>
+              <span id="shot-draft-count">0</span>
+            </button>
+            <button type="button" class="action action-secondary" id="shot-draft-back" hidden data-i18n="director.drafts.back">Return to current take</button>
+            <button type="button" class="action action-secondary" id="use-take" hidden data-i18n="director.shot.select">Use this take</button>
+          </div>
+          <section id="shot-draft-panel" hidden aria-labelledby="shot-drafts">
+            <p class="field-help" role="status" id="shot-draft-message"></p>
+            <div id="shot-draft-list" hidden></div>
+            <button type="button" class="action action-secondary" id="shot-draft-more" hidden></button>
+          </section>
+          <div class="director-player">
+            <video id="video" controls preload="metadata" playsinline hidden></video>
+            <p id="empty-frame" data-i18n="director.noTake">Generate this shot to preview its frames.</p>
+          </div>
+          <div id="frame-tools" class="director-actions" hidden>
+            <label><span data-i18n="director.frame">Frame</span><input id="frame-index" type="number" min="0" value="0"></label>
+            <button type="button" id="capture" class="action action-secondary" data-i18n="director.capture">Save frame as PNG</button>
+            <button type="button" id="capture-first" class="action action-secondary" data-i18n="director.captureFirst">Use as first frame</button>
+            <button type="button" id="capture-last" class="action action-secondary" data-i18n="director.captureLast">Use as last frame</button>
+          </div>
+          <div class="director-joins" id="joins" hidden>
+            <figure><img id="previous" alt="" hidden><figcaption id="previous-caption" data-i18n="director.previous">Previous end / input guide</figcaption></figure>
+            <figure><img id="first-painted" alt=""><figcaption data-i18n="director.actualFirst">Rendered start</figcaption></figure>
+            <figure><img id="last-painted" alt=""><figcaption data-i18n="director.actualLast">Rendered end</figcaption></figure>
+          </div>
+          <div class="director-actions" id="keep-join" hidden>
+            <button type="button" class="action action-secondary" id="accept" data-i18n="director.accept">Keep this join</button>
+          </div>
+          <section id="take-review" hidden aria-label="Take review"></section>
+          <div class="script-fields">
+            <label><span data-i18n="director.prompt">Shot prompt</span><textarea id="shot-prompt" rows="5" maxlength="2200"></textarea></label>
+            <details id="shot-direction-panel"><summary id="shot-direction-label">Shot direction</summary><div id="shot-direction-fields"></div></details>
+            <label><span data-i18n="director.subtitle">Subtitle</span><textarea id="caption" rows="2" maxlength="280"></textarea></label>
+            <label><span data-i18n="director.seed">Seed (optional)</span><input id="shot-seed" type="number" min="0" max="281474976710655" step="1"></label>
+            <div class="duration-fields">
+              <label><span data-i18n="director.first">First frame</span><select id="first"></select></label>
+              <label><span data-i18n="director.last">Last frame</span><select id="last"></select></label>
+            </div>
+            <div class="duration-fields" id="take-workflow">
+              <label><span data-i18n="director.takeModel">Model for this take</span>
+                <select id="take-model">
+                  <option value="" data-i18n="director.savedVideo">Saved video settings</option>
+                  <option value="ltx">LTX 2.5 · INT8</option>
+                  <option value="h3">MiniMax H3 · INT8</option>
+                </select>
+              </label>
+              <label><span data-i18n="director.takeRecipe">Workflow</span>
+                <select id="take-recipe" disabled>
+                  <option value="base" data-i18n="director.baseVideo">Standard</option>
+                  <option value="cyber" data-i18n="director.cyberVideo">Cyberpunk</option>
+                  <option value="motion" data-i18n="director.motionVideo">Dynamic motion</option>
+                  <option value="combined" data-i18n="director.bothVideo">Cyberpunk + motion</option>
+                </select>
+              </label>
+            </div>
+            <small id="take-recipe-help" aria-live="polite"></small>
+            <div class="director-actions">
+              <button type="button" class="action action-primary" id="rerun" data-i18n="director.rerun">Generate this shot</button>
+              <label class="end-option"><input id="keep-end" type="checkbox" checked><span data-i18n="director.keepEnd">Guide to the current take’s end</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="app-panel director-panel" id="finished" hidden>
+        <h2 data-i18n="director.result">Assembled film</h2>
+        <p id="export-state" class="field-help"></p>
+        <video id="movie" controls preload="metadata" playsinline></video>
+        <div class="director-actions">
+          <a id="download" class="action action-primary" download="film.mp4" data-i18n="director.download">Download MP4</a>
+          <a id="publish-result" class="action action-secondary" data-i18n="social.postVideo">Publish video</a>
+          <a id="download-srt" class="action action-secondary" download="subtitles.srt" data-i18n="director.downloadSrt" hidden>Download SRT</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

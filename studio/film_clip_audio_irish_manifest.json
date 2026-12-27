@@ -1,0 +1,63 @@
+{
+  "id": "blas-irish-cpu",
+  "name": "Blas-IE Irish · CPU CTC",
+  "license": "Apache-2.0",
+  "modelRevision": "b65dab866fa7951c3873df01e4466d5195406c5f",
+  "source": "https://huggingface.co/jyoutir/blas-m3-lm/tree/b65dab866fa7951c3873df01e4466d5195406c5f",
+  "files": [
+    {
+      "name": "model.safetensors",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/model.safetensors",
+      "bytes": 1263234296,
+      "sha256": "83df5df3b2d28330380d802280eb4ca8f1d49efa2b54654653d32f0a492c6cb2"
+    },
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/config.json",
+      "bytes": 2004,
+      "sha256": "de10859b16cfe96a62c043e7282871007283418499fe3021ec4d2ce22f15b7c3"
+    },
+    {
+      "name": "vocab.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/vocab.json",
+      "bytes": 4489,
+      "sha256": "c57607505b3a5643e01c7bd9802d10974e26afe4d39bd36748237995258505e7"
+    },
+    {
+      "name": "preprocessor_config.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/preprocessor_config.json",
+      "bytes": 254,
+      "sha256": "f724fdad65341e79bd9741888fe4e8ce1bb2e7b44fc8216c28c591afb1e202f4"
+    },
+    {
+      "name": "README.md",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/README.md",
+      "bytes": 2909,
+      "sha256": "a928a4cbd34ab62cc8d2dc0c81e80bebbf9337370ea1bb8e81f42b8aab22e1ca"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/special_tokens_map.json",
+      "bytes": 548,
+      "sha256": "12c86eceae1dfbb1cc4f06436f634fa05d25fdd0bdce735262437eb3d7925d91"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/tokenizer_config.json",
+      "bytes": 1415,
+      "sha256": "c1ee4b6407d4db2427ed0e4ab03edc1dc0c002eb78626999bce8387286fe95b9"
+    },
+    {
+      "name": "added_tokens.json",
+      "url": "https://huggingface.co/jyoutir/blas-m3-lm/resolve/b65dab866fa7951c3873df01e4466d5195406c5f/added_tokens.json",
+      "bytes": 32,
+      "sha256": "e3aeba1fc323643c7a2599daed6b84466a9ff7a5139d8e59e79d25faa1c63b91"
+    },
+    {
+      "name": "LICENSE.txt",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ]
+}

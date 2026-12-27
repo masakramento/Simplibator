@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music | Simplibator Studio</title>
+  <link rel="stylesheet" href="./sequence.css">
+  <script type="module" src="./sequencer.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/projects.html#projects"><b>♬</b> Simplibator <span>Studio</span></a>
+    <a id="library"></a>
+    <input id="title" maxlength="80">
+    <select id="versions"></select>
+    <button id="save" class="accent"></button>
+    <select id="language-select" aria-label="Language"><option value="uk">УКР</option><option value="en">EN</option></select>
+  </header>
+  <main>
+    <nav id="transport"></nav>
+    <section id="workspace">
+      <article>
+        <div class="line" id="tools"></div>
+        <div class="viewport" id="overview">
+          <div id="rows"></div>
+        </div>
+        <div id="editing" class="line"></div>
+        <div class="viewport" id="detail">
+          <div id="roll"></div>
+        </div>
+        <div id="inspector" class="line"></div>
+      </article>
+      <aside>
+        <section id="compose"></section>
+        <section id="mix"></section>
+      </aside>
+    </section>
+    <footer><span id="status" role="status" aria-live="polite"></span><span id="hint"></span></footer>
+  </main>
+  <input hidden type="file" id="upload" accept=".mid,.midi,audio/*">
+</body>
+</html>

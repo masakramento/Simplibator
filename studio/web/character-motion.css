@@ -1,0 +1,8 @@
+#motion .cw-motion-record {border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;}
+#motion .cw-motion-record > small {display:block;margin:10px 0;overflow-wrap:anywhere;}
+#motion .cw-motion-record > a {display:inline-flex;margin:5px 12px 5px 0;}
+#motion label {display:flex;flex-direction:column;gap:7px;min-width:0;}
+#motion textarea {width:100%;box-sizing:border-box;}
+#motion .cw-title {flex-wrap:wrap;}
+#motion .cw-title h3 {overflow-wrap:anywhere;min-width:0;}
+.cw-tabs {flex-wrap:wrap;}

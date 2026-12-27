@@ -1,0 +1,740 @@
+{
+  "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+  "voices": [
+    {
+      "id": "en-cori",
+      "display": "English · Cori",
+      "locale": "en-GB",
+      "quality": "high",
+      "path": "en/en_GB/cori/high/",
+      "datasetLicense": "public domain",
+      "dataset": "https://librivox.org",
+      "credit": "Cori Samuel, LibriVox recordings prepared by Bryce Beattie",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "en_GB-cori-high.onnx",
+          "bytes": 114219352,
+          "sha256": "470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903"
+        },
+        {
+          "name": "en_GB-cori-high.onnx.json",
+          "bytes": 4963,
+          "sha256": "9e7fb5b5671612c22f3c81cbe46c1ae87b031a4632bcb509e499dad6f1e2adec"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 468,
+          "sha256": "136e7bd168b6c35b4a5df01a0253297e5773b5775ceae0af5160f264aa58208f"
+        }
+      ]
+    },
+    {
+      "id": "en-ljspeech",
+      "display": "English · LJSpeech",
+      "locale": "en-US",
+      "quality": "high",
+      "path": "en/en_US/ljspeech/high/",
+      "datasetLicense": "public domain",
+      "dataset": "https://keithito.com/LJ-Speech-Dataset/",
+      "credit": "Keith Ito and Linda Johnson, The LJ Speech Dataset",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "en_US-ljspeech-high.onnx",
+          "bytes": 114199011,
+          "sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a"
+        },
+        {
+          "name": "en_US-ljspeech-high.onnx.json",
+          "bytes": 4970,
+          "sha256": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 513,
+          "sha256": "289f7421072d689a3d91f6c632f486af46f9b8b04417536104a4ea667b8a394b"
+        }
+      ]
+    },
+    {
+      "id": "en-joe",
+      "display": "English · Joe",
+      "locale": "en-US",
+      "quality": "medium",
+      "path": "en/en_US/joe/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Joe voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "en_US-joe-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2"
+        },
+        {
+          "name": "en_US-joe-medium.onnx.json",
+          "bytes": 6284,
+          "sha256": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 423,
+          "sha256": "4b319248135916e8f5433ce7a9fe5271026b05cb598bab05807b22cb17fd129b"
+        }
+      ]
+    },
+    {
+      "id": "pl-darkman",
+      "display": "Polski · Darkman",
+      "locale": "pl-PL",
+      "quality": "medium",
+      "path": "pl/pl_PL/darkman/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Darkman voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "pl_PL-darkman-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530"
+        },
+        {
+          "name": "pl_PL-darkman-medium.onnx.json",
+          "bytes": 6133,
+          "sha256": "1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 419,
+          "sha256": "a2c89d3059a830d47fb0159973088c02ae3a4c7e56235a3abe63b9507340bdab"
+        }
+      ]
+    },
+    {
+      "id": "pl-gosia",
+      "display": "Polski · Gosia",
+      "locale": "pl-PL",
+      "quality": "medium",
+      "path": "pl/pl_PL/gosia/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Gosia voice recordings",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "pl_PL-gosia-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "d322ded1f1daffeab41bbacd43d6f62ac83a4a5d4d63a297aa39f345f506b358"
+        },
+        {
+          "name": "pl_PL-gosia-medium.onnx.json",
+          "bytes": 6131,
+          "sha256": "f0cc2f4f53d60274a79bf6ec9d8d17c02e188ae3c7cc170f6d308a97526c351b"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 452,
+          "sha256": "238bae411adb04592aedec7f297270323b6f6f4a41542232cfc1c25fb61f75a9"
+        }
+      ]
+    },
+    {
+      "id": "de-thorsten",
+      "display": "Deutsch · Thorsten",
+      "locale": "de-DE",
+      "quality": "medium",
+      "path": "de/de_DE/thorsten/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/thorstenMueller/Thorsten-Voice",
+      "credit": "Piper Thorsten voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "de_DE-thorsten-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f"
+        },
+        {
+          "name": "de_DE-thorsten-medium.onnx.json",
+          "bytes": 6455,
+          "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 427,
+          "sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0"
+        }
+      ]
+    },
+    {
+      "id": "de-kerstin",
+      "display": "Deutsch · Kerstin",
+      "locale": "de-DE",
+      "quality": "medium",
+      "path": "de/de_DE/kerstin/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Kerstin voice recordings",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "de_DE-kerstin-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"
+        },
+        {
+          "name": "de_DE-kerstin-medium.onnx.json",
+          "bytes": 6390,
+          "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 388,
+          "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+        }
+      ]
+    },
+    {
+      "id": "fr-siwis",
+      "display": "Français · SIWIS",
+      "locale": "fr-FR",
+      "quality": "medium",
+      "path": "fr/fr_FR/siwis/medium/",
+      "datasetLicense": "CC-BY-4.0",
+      "dataset": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+      "credit": "SIWIS French Speech Synthesis Database, University of Edinburgh",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "fr_FR-siwis-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
+        },
+        {
+          "name": "fr_FR-siwis-medium.onnx.json",
+          "bytes": 6369,
+          "sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 502,
+          "sha256": "f75d76ec577b5e7a49a7462883d31ef65383022387818a9a0b75bdaf90b9010c"
+        }
+      ]
+    },
+    {
+      "id": "fr-mls",
+      "display": "Français · MLS",
+      "locale": "fr-FR",
+      "quality": "medium",
+      "path": "fr/fr_FR/mls/medium/",
+      "datasetLicense": "CC-BY-4.0",
+      "dataset": "https://www.openslr.org/94/",
+      "credit": "Vineel Pratap and collaborators, Multilingual LibriSpeech (French)",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "fr_FR-mls-medium.onnx",
+          "bytes": 76733750,
+          "sha256": "0ed223f78466917f2bae05ee90096ce69ab1fdeb251f55590d0e7422d234e162"
+        },
+        {
+          "name": "fr_FR-mls-medium.onnx.json",
+          "bytes": 7036,
+          "sha256": "252b0b0a6e4cc4949e23eccb956f9c779986c32f934f2f7e2191e5fdc2edca61"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 222,
+          "sha256": "443ca90f1ed8e57d9fb802da6dc19c302d5d9b51ddbfbf27a17f3fb5c37ad154"
+        }
+      ]
+    },
+    {
+      "id": "bg-dimitar",
+      "display": "Български · Димитър",
+      "locale": "bg-BG",
+      "quality": "medium",
+      "path": "bg/bg_BG/dimitar/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Димитър voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "bg_BG-dimitar-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "2305bc55def71c799fbfc866d15415f57a3465097b7bf9be41a14a26574ad6f3"
+        },
+        {
+          "name": "bg_BG-dimitar-medium.onnx.json",
+          "bytes": 6107,
+          "sha256": "5e604812cfc68864643ae2b76bdfaea24142afb21f1830f099f2362a3280d514"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 425,
+          "sha256": "88fd2a9181a24bb4dbd21b76e2f8aad9eafb43fd1d78cd1ef4a5bbd0ac2eb6f8"
+        }
+      ]
+    },
+    {
+      "id": "cs-jirka",
+      "display": "Čeština · Jirka",
+      "locale": "cs-CZ",
+      "quality": "medium",
+      "path": "cs/cs_CZ/jirka/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Jirka voice recordings",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "cs_CZ-jirka-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "9bc0b76bb8f26e1d542bf7ed2ce8a6c764605a5f6edcc7663bd637d0b684c5d9"
+        },
+        {
+          "name": "cs_CZ-jirka-medium.onnx.json",
+          "bytes": 6154,
+          "sha256": "0f3e02a631b1c17b4d6bb2fda7f113d5d52788c6494884f4e376b4b6f50cea1e"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 459,
+          "sha256": "c78a2da422eef121685d066d7c3b0ad1ce28394ba279dbd7b8c2e02b6e6ac74d"
+        }
+      ]
+    },
+    {
+      "id": "nl-alex",
+      "display": "Nederlands · Alex",
+      "locale": "nl-NL",
+      "quality": "medium",
+      "path": "nl/nl_NL/alex/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Alex voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "nl_NL-alex-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "758fa64ec461545972fc3e509511b48849c6f3f5c821ad55c71d9741d4352bdc"
+        },
+        {
+          "name": "nl_NL-alex-medium.onnx.json",
+          "bytes": 6289,
+          "sha256": "01eb08f80975aa4643c267abed81e6289463bad77be7b5a96d1773385586519b"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 420,
+          "sha256": "07138cae7ed81849738f51254f648438f2f3e00bf3133d3b3024de2d04140bdb"
+        }
+      ]
+    },
+    {
+      "id": "et-news",
+      "display": "Eesti · News",
+      "locale": "et-EE",
+      "quality": "medium",
+      "path": "et/et_EE/news/medium/",
+      "datasetLicense": "CC-BY (META-SHARE \"Available - Unrestricted Use\")",
+      "dataset": "https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/",
+      "credit": "Speech Corpus of Estonian News Sentences, Institute of the Estonian Language",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "et_EE-news-medium.onnx",
+          "bytes": 76757937,
+          "sha256": "e4a55ec42364c5a2d060bf51ef7525b141b24cd56426f61a3702b44f68f5f21f"
+        },
+        {
+          "name": "et_EE-news-medium.onnx.json",
+          "bytes": 6353,
+          "sha256": "281235a43df750a5ca3edc0c752a74c3487e63609c53468a7fce1d4b93d161af"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 647,
+          "sha256": "e6e44df0a5e0abc1597690f1ba4eab4507c65e853514a33add760782f8be43ab"
+        }
+      ]
+    },
+    {
+      "id": "fi-harri",
+      "display": "Suomi · Harri",
+      "locale": "fi-FI",
+      "quality": "medium",
+      "path": "fi/fi_FI/harri/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset",
+      "credit": "Piper Harri voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "fi_FI-harri-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "315cd970fc5e3dbae98998cbe9926527196c0a3ebdc7e02e21bd9e7325fd085b"
+        },
+        {
+          "name": "fi_FI-harri-medium.onnx.json",
+          "bytes": 6079,
+          "sha256": "716ad6fd8cadcdf2f926e76d6f5ce757a93a3fe55e78077319006ea27e60777f"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 446,
+          "sha256": "49561a63fbbe0bf678a84102617615e2aa7b0b2396417e21773ba795dedd74f5"
+        }
+      ]
+    },
+    {
+      "id": "el-rapunzelina",
+      "display": "Ελληνικά · Rapunzelina",
+      "locale": "el-GR",
+      "quality": "medium",
+      "path": "el/el_GR/rapunzelina/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://www.kaggle.com/datasets/bryanpark/greek-single-speaker-speech-dataset",
+      "credit": "Piper Rapunzelina voice recordings",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "el_GR-rapunzelina-medium.onnx",
+          "bytes": 62950044,
+          "sha256": "3ca9fb3092215ee92edfc019b43feb0115ff4dfe638eb34474833ab1de840952"
+        },
+        {
+          "name": "el_GR-rapunzelina-medium.onnx.json",
+          "bytes": 4973,
+          "sha256": "3a6182ec7c7550e14ef15e5d9badbb18f973a434086ac9658a1b10991fd192f8"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 276,
+          "sha256": "dc69f15382dabed061fa8d31b65c14e5c4b57ba2fe6906012c756478da156b50"
+        }
+      ]
+    },
+    {
+      "id": "hu-imre",
+      "display": "Magyar · Imre",
+      "locale": "hu-HU",
+      "quality": "medium",
+      "path": "hu/hu_HU/imre/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Imre voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "hu_HU-imre-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "bcec8e6e5404baca0fcaf2895da4d02d414d3340b9f80bd94a2112b5c67061ae"
+        },
+        {
+          "name": "hu_HU-imre-medium.onnx.json",
+          "bytes": 6106,
+          "sha256": "76255f7f3e37ef4f8c10a3685ba1b6727647a002e902fcafa2a0e2ee233a05f1"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 420,
+          "sha256": "948c1d744bfe1431ad06bcc3aa1e8be2ff275b46c80dda7e8c5d05ae4722bf4c"
+        }
+      ]
+    },
+    {
+      "id": "it-serena",
+      "display": "Italiano · Serena",
+      "locale": "it-IT",
+      "quality": "high",
+      "path": "it/it_IT/serena/high/",
+      "datasetLicense": "CC-BY-4.0",
+      "dataset": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h",
+      "credit": "committa, Serena Synthetic Italian 27h",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "it_IT-serena-high.onnx",
+          "bytes": 114204024,
+          "sha256": "7462fbdf03727fb4c0c161286ad538fe6436b7e4b1c3059ef52930032475955f"
+        },
+        {
+          "name": "it_IT-serena-high.onnx.json",
+          "bytes": 5252,
+          "sha256": "60597bac737a20766591fe24d1315df9a3811dc3509e69bc394cdee19eccbae7"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 262,
+          "sha256": "5c388e5b6df184359af472b665a4318b8da8948455dcc39eb48de408ad2d693c"
+        }
+      ]
+    },
+    {
+      "id": "pt-tugao",
+      "display": "Português · Tugão",
+      "locale": "pt-PT",
+      "quality": "medium",
+      "path": "pt/pt_PT/tugão/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Tugão voice recordings",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "pt_PT-tugão-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "f90d87efaa88ba0d24018f7e74a0ea3feeddeb407bf46332322a3824e9451219"
+        },
+        {
+          "name": "pt_PT-tugão-medium.onnx.json",
+          "bytes": 6280,
+          "sha256": "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 459,
+          "sha256": "81ef346f74b0f33b176435437bc345ab22efde5dccd87acf6f44afc0bc7a034d"
+        }
+      ]
+    },
+    {
+      "id": "ro-mihai",
+      "display": "Română · Mihai",
+      "locale": "ro-RO",
+      "quality": "medium",
+      "path": "ro/ro_RO/mihai/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Mihai voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "ro_RO-mihai-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "ac9e1be65c059279c53500f11e8c276657c7e48a2d33b733add35dbe75748e29"
+        },
+        {
+          "name": "ro_RO-mihai-medium.onnx.json",
+          "bytes": 6164,
+          "sha256": "676076b40563fd494fca394265b0a90f9a984f2949b89ed3c83447917b3e8f3a"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 420,
+          "sha256": "40fc63296c26be3d826390102a39e6e90b299b6431210c33a368338a3f9f2a8b"
+        }
+      ]
+    },
+    {
+      "id": "sk-lili",
+      "display": "Slovenčina · Lili",
+      "locale": "sk-SK",
+      "quality": "medium",
+      "path": "sk/sk_SK/lili/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper Lili voice recordings",
+      "base": "Hi-Fi TTS reader 92, Cori Samuel. CC-BY-4.0",
+      "baseUrl": "https://www.openslr.org/109/",
+      "files": [
+        {
+          "name": "sk_SK-lili-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "5e157712483b66d99289e663ca5728bceb4b4e48d84d837c58796b2f9690de16"
+        },
+        {
+          "name": "sk_SK-lili-medium.onnx.json",
+          "bytes": 6151,
+          "sha256": "3dd2ed090b681d8ddd9117c8413d9c8a5b56e6845b7bdcae8e2269447917e464"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 453,
+          "sha256": "adabb92f43f3a02b2312e328731cd2d0161126c028988fa77cd4939cf91253d1"
+        }
+      ]
+    },
+    {
+      "id": "es-davefx",
+      "display": "Español · DaveFX",
+      "locale": "es-ES",
+      "quality": "medium",
+      "path": "es/es_ES/davefx/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://github.com/OHF-Voice/voice-datasets",
+      "credit": "Piper DaveFX voice recordings",
+      "base": "Flemish rdh voice. CC0",
+      "baseUrl": "https://github.com/r-dh/dutch-vl-tts",
+      "files": [
+        {
+          "name": "es_ES-davefx-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07"
+        },
+        {
+          "name": "es_ES-davefx-medium.onnx.json",
+          "bytes": 6175,
+          "sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 418,
+          "sha256": "2d55d0d84100cde9d9ed88866c2625c89d333a45507d88aa8bae40f6de94c134"
+        }
+      ]
+    },
+    {
+      "id": "sv-nst",
+      "display": "Svenska · NST",
+      "locale": "sv-SE",
+      "quality": "medium",
+      "path": "sv/sv_SE/nst/medium/",
+      "datasetLicense": "CC0",
+      "dataset": "https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/",
+      "credit": "Piper NST voice recordings",
+      "base": "Trained from scratch",
+      "baseUrl": "",
+      "files": [
+        {
+          "name": "sv_SE-nst-medium.onnx",
+          "bytes": 63104526,
+          "sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e"
+        },
+        {
+          "name": "sv_SE-nst-medium.onnx.json",
+          "bytes": 4157,
+          "sha256": "d45dd74cbb4eca58694bf04a97e243044092476f28a55ae26424f0653086980a"
+        },
+        {
+          "name": "MODEL_CARD",
+          "bytes": 306,
+          "sha256": "c85d3e26e47d93e9d9b8572d3c89537c3f8ff212595cb9a3fbd2e07c19432317"
+        }
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "name": "piper_tts-1.8.0-cp39-abi3-win_amd64.whl",
+      "sha256": "5da9bfdb05dfe15da3536859d422e605483ffa6d2b3ec2c5b9593bae6b5aa6a4",
+      "bytes": 34119688,
+      "url": "https://files.pythonhosted.org/packages/12/9c/c736d1961cf9ce0655278731b9430df41892ca2ded7b09dabcb340612158/piper_tts-1.8.0-cp39-abi3-win_amd64.whl",
+      "project": "piper-tts",
+      "version": "1.8.0",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+      "sha256": "c7f9aa98036ba2a47aa041a4a8c6d0a1f7bfe1bde44c131dcd15ce334f2f148d",
+      "bytes": 16697937,
+      "url": "https://files.pythonhosted.org/packages/6f/ee/a776ccc71ba54de3739c20c7c815d9695c55db1d08e2b3c621452676c23f/onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+      "project": "onnxruntime",
+      "version": "1.32.0",
+      "license": "MIT"
+    },
+    {
+      "name": "pathvalidate-3.3.1-py3-none-any.whl",
+      "sha256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+      "bytes": 24305,
+      "url": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+      "project": "pathvalidate",
+      "version": "3.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "numpy-2.5.5-cp313-cp313-win_amd64.whl",
+      "sha256": "e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68",
+      "bytes": 12573354,
+      "url": "https://files.pythonhosted.org/packages/45/74/bb9161943fb65caf24e4bb04c788f5c7815e6cb78ac595e7f46781033c82/numpy-2.5.5-cp313-cp313-win_amd64.whl",
+      "project": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "name": "protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353",
+      "bytes": 456514,
+      "url": "https://files.pythonhosted.org/packages/8a/55/b77bda4e5e5f5971fb51b07663694690e9afdb9402136c16a522bd621cad/protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "project": "protobuf",
+      "version": "7.36.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "bytes": 26661,
+      "url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "project": "flatbuffers",
+      "version": "25.12.19",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "bytes": 140049,
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "project": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    }
+  ],
+  "espeak": [
+    {
+      "name": "espeakng_loader-0.2.4-py3-none-win_amd64.whl",
+      "bytes": 9437292,
+      "sha256": "41f1e08ac9deda2efd1ea9de0b81dab9f5ae3c4b24284f76533d0a7b1dd7abd7",
+      "url": "https://files.pythonhosted.org/packages/9d/ed/a3d872fbad4f3a3f3db0e8c31768ab14e77cd77306de16b8b20b1e1df7ea/espeakng_loader-0.2.4-py3-none-win_amd64.whl"
+    },
+    {
+      "name": "COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/4870adfa25b1a32b4361592f1be8a40337c58d6c/COPYING"
+    },
+    {
+      "name": "COPYING.APACHE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/4870adfa25b1a32b4361592f1be8a40337c58d6c/COPYING.APACHE"
+    },
+    {
+      "name": "COPYING.BSD2",
+      "bytes": 1244,
+      "sha256": "a8b0c1c7d7af6c0415c068be8cf373799d1a42b0707b79dc4ccfcaf593cd902d",
+      "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/4870adfa25b1a32b4361592f1be8a40337c58d6c/COPYING.BSD2"
+    },
+    {
+      "name": "COPYING.UCD",
+      "bytes": 2788,
+      "sha256": "be029c50df83105a810e391778b6edcb522d6cb4b4e142332aca54437a499bf7",
+      "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/4870adfa25b1a32b4361592f1be8a40337c58d6c/COPYING.UCD"
+    }
+  ]
+}

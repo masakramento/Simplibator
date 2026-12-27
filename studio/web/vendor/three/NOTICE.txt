@@ -1,0 +1,1 @@
+Three.js r187, MIT. Upstream module imports rewritten to local relative paths.

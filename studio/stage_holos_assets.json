@@ -1,0 +1,99 @@
+{
+  "id": "holos-uk-int8",
+  "name": "HolosTTS · Ukrainian INT8 / CC0 voices",
+  "stages": [
+    "voice"
+  ],
+  "license": "MIT (HolosTTS model and ONNX wrapper); CC0-1.0 (voice vectors)",
+  "datasetLicense": "CC0-1.0 (Morkon voice pack); upstream Holos model has its own training corpus",
+  "requires": "Windows x64, CPython 3.13 and existing NumPy / ONNX Runtime CPU 1.28+",
+  "source": "https://huggingface.co/patriotyk/HolosTTS/tree/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8",
+  "notice": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/blob/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/README.md",
+  "revision": "5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f",
+  "files": [
+    {
+      "name": "model/decoder.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/decoder.onnx",
+      "bytes": 82692164,
+      "sha256": "e112001b5d1bb3849545e8df814cfdeb1060eabeb3e60e197e7d1c3cbbd925c3"
+    },
+    {
+      "name": "model/encoder.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/encoder.onnx",
+      "bytes": 217064975,
+      "sha256": "1dbb302b305c57c40a77d08b512214fa1714561aba9dda188b45da2e79d1b1a9"
+    },
+    {
+      "name": "model/holos_onnx.json",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/holos_onnx.json",
+      "bytes": 2725,
+      "sha256": "a9480fa95168180683d5502694227ffa6518743f3ef2352ae02aac46bb6c407d"
+    },
+    {
+      "name": "model/prosody.onnx",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/onnx-int8/prosody.onnx",
+      "bytes": 23338460,
+      "sha256": "2d2b33b32bf5584c837af24c4c8b4cf4f7a0370256ea72908a4cc3216d2f650c"
+    },
+    {
+      "name": "notices/HOLOS-MIT",
+      "url": "https://huggingface.co/patriotyk/HolosTTS/resolve/5d40fbaa99e55ebd3359a161bc86728ffdbd5c5f/LICENSE",
+      "bytes": 1075,
+      "sha256": "aa536f68ba0b456322e502842b1d03a26eb1da510fb63c8776483a40b84d0b1e"
+    },
+    {
+      "name": "model/voices.npz",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/voices.npz",
+      "bytes": 28535,
+      "sha256": "b42ed51688ca0f58708f14512b36bfef457c0fc80143b2ce0548903045b369f4"
+    },
+    {
+      "name": "names.json",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/names.json",
+      "bytes": 24505,
+      "sha256": "a7437d0b4b57d0f899ec2c02871f1bbe317a613a7c67d0c7ae47bfc2bc5aab26"
+    },
+    {
+      "name": "notices/VOICES-CC0",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/LICENSE",
+      "bytes": 7927,
+      "sha256": "fb18b61d7eda4a376ca870850e5fa851c09308ba7e0a1f3e1864fc44168a34b5"
+    },
+    {
+      "name": "notices/VOICES-CARD.md",
+      "url": "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0/resolve/0cb7c4ede75a251b2983d5848ed6b51f128c78a1/README.md",
+      "bytes": 5551,
+      "sha256": "794c9c82ef7b0e2a9d518dbb7726589f59b4aad6bb39affcb89d753a421a764e"
+    },
+    {
+      "name": "python/ipa_uk.py",
+      "url": "https://raw.githubusercontent.com/patriotyk/ipa-uk/3faf05ec50fd4880965b6c76f8e479a4f82117f5/ipa_uk/__init__.py",
+      "bytes": 15316,
+      "sha256": "81731fc798405a31b8568fa5e1f7a3252bdeaff662debabc96485560487d84ec"
+    },
+    {
+      "name": "notices/IPA-UK-MIT",
+      "url": "https://raw.githubusercontent.com/patriotyk/ipa-uk/3faf05ec50fd4880965b6c76f8e479a4f82117f5/LICENSE",
+      "bytes": 1064,
+      "sha256": "2f4c8cca038e1748c35bacabc7eef608abdba63684041b7d24f2514ddae82f3f"
+    },
+    {
+      "name": "python/holos_tts_onnx-0.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/72/c8/e4f0f4b0f655432b220e324636377c7bdc87c083707eaf5362f6095d286d/holos_tts_onnx-0.4-py3-none-any.whl",
+      "bytes": 13247,
+      "sha256": "5aced3caa7f3454c0a0f12ca9ceb9750b695ce502a4360e3913a739b4dc2f621"
+    },
+    {
+      "name": "python/ukrainian_word_stress-2.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/b6/3b0d27ddcc452d1c98f74ac8b86fbbb2a4d0e3c591c6a210308602c4cd3f/ukrainian_word_stress-2.1.0-py3-none-any.whl",
+      "bytes": 7069391,
+      "sha256": "5292dbb52a79bc8a652fe9cc3e2e5511b0fdabe5481ab9cbe1cd0d246f90cb1f"
+    },
+    {
+      "name": "python/marisa_trie-1.4.1-cp313-cp313-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/68/67/b35e8b14757ce5daffd5c4c1ab0bb9b3e3c7611e82fe5ab2707489a176c4/marisa_trie-1.4.1-cp313-cp313-win_amd64.whl",
+      "bytes": 168903,
+      "sha256": "6a5d45561a5e6563a0f934899a097d69e74111181b162de4b64cceb31f1bf44b"
+    }
+  ]
+}

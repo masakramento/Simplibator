@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To phone | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./phone.css">
+  <script type="module" src="./phone.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <a class="action action-secondary action-compact" href="/hub-videos.html">Simplibator HUB</a>
+      <span class="local-status" data-i18n="navigation.local">Local storage</span>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option>
+        <option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page">
+    <nav class="crumbs">
+      <a href="/projects.html" data-i18n="navigation.projects">Projects</a>
+      <span aria-hidden="true">/</span><a id="project" href="./assets.html"></a>
+      <span aria-hidden="true">/</span><span data-i18n="phone.open" aria-current="page">To phone</span>
+    </nav>
+    <div class="page-intro">
+      <h1 data-i18n="title">Save videos to your phone</h1>
+      <p data-i18n="intro"></p>
+    </div>
+    <div class="projects-layout">
+      <section class="app-panel">
+        <div class="panel-top">
+          <div class="panel-heading"><h2 id="heading"></h2><p id="count"></p></div>
+          <a class="action action-secondary action-compact" href="./assets.html" data-i18n="project.media"></a>
+        </div>
+        <div class="metadata-actions" id="sources">
+          <button type="button" class="action action-secondary action-compact" id="browse" data-i18n="browse"></button>
+          <input type="file" id="files" accept=".mp4,.webm" multiple hidden>
+          <button type="button" class="action action-secondary action-compact" id="clear" data-i18n="back" hidden></button>
+        </div>
+        <input id="filter" type="search" data-i18n-label="search" data-i18n-placeholder="search">
+        <div id="videos"></div>
+        <p class="status-text" id="empty"></p>
+      </section>
+      <section class="app-panel" id="access">
+        <div id="setup">
+          <h2 data-i18n="setup"></h2>
+          <p data-i18n="instructions"></p>
+          <label for="host" data-i18n="network"></label>
+          <select class="language-select" id="host"></select>
+          <p class="status-text" id="network-warning" data-i18n="noNetwork" hidden></p>
+          <button type="button" class="action action-primary" id="start" disabled data-i18n="start"></button>
+        </div>
+        <div id="active" hidden>
+          <div class="panel-top"><h2 id="state"></h2><time id="clock"></time></div>
+          <div id="invite">
+            <img id="qr" width="204" height="204" alt="QR">
+            <code id="url"></code>
+            <p data-i18n="scan"></p>
+            <code id="pin"></code>
+            <p data-i18n="certificate"></p>
+            <code id="fingerprint"></code>
+          </div>
+          <p id="paired" data-i18n="pairedHint" hidden></p>
+          <button class="action action-secondary" type="button" id="stop" data-i18n="stop"></button>
+        </div>
+        <p class="status-text" role="status" id="feedback"></p>
+        <button class="action action-secondary" id="retry" type="button" hidden data-i18n="action.retry"></button>
+        <details><summary data-i18n="trouble"></summary><p data-i18n="troubleshooting"></p></details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

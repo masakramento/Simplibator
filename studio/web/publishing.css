@@ -1,0 +1,27 @@
+.publishing { max-width: 1170px; }
+.publish-heading, .choice-strip, .destination-head, .history-line {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.publish-layout {display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); gap:18px; align-items:start;}
+.publish-panel {padding:clamp(16px,2.4vw,28px); display:grid; gap:15px; min-width:0;}
+.publishing .field-label {display:grid; gap:6px; color:var(--muted); font-size:14px;}
+.publishing :is(select,input:not([type=checkbox],[type=radio]),textarea) {min-width:0; width:100%; border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:8px 10px; color:var(--text);}
+.publishing :is(input[type=checkbox],input[type=radio]) {accent-color:var(--accent); flex:none;}
+.choice-strip {justify-content:flex-start; flex-wrap:wrap; background:var(--surface); border-radius:8px; padding:8px;}
+.choice-strip label,.tick {display:flex; gap:8px; align-items:baseline;}
+#preview {width:100%; max-height:385px; background:#101014; border-radius:8px;}
+.muted,.publish-hint {color:var(--muted); font-size:14px; overflow-wrap:anywhere;}
+.publishing .inline-link {justify-self:start;}
+.approval {padding-top:13px; border-top:1px solid var(--line);}
+#publish {justify-self:start;}
+#connections,#queue {margin-top:18px;}
+#connections summary {cursor:pointer; font-size:18px; font-weight:650;}
+#account-host {min-width:0;}
+#targets {display:grid; gap:8px;}
+.destination {padding:10px 12px; border:1px solid var(--line); border-radius:10px;}
+.destination-head {justify-content:flex-start; overflow-wrap:anywhere;}
+.destination-controls {display:grid; gap:10px; margin-top:12px; padding-left:6px;}
+#history {display:grid; gap:0; padding:0; margin:0; list-style:none;}
+#history li {display:grid; gap:5px; padding:13px 0; border-top:1px solid var(--line); overflow-wrap:anywhere;}
+.history-line {flex-wrap:wrap;}
+.history-buttons {display:flex; gap:8px;}
+#message:not(:empty) {margin:-12px 0 18px;}
+@media(max-width:760px) {.publish-layout {grid-template-columns:1fr;} .publish-heading {align-items:end;} .publish-heading h1 {font-size:40px;} }

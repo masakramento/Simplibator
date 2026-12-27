@@ -1,0 +1,30 @@
+#film-casting .film-cast-panel{margin-block:1rem;border:1px solid var(--line,#495254);border-radius:.65rem;padding:.7rem 1rem;background:var(--panel,#1c2426);color:inherit}
+#film-casting summary{cursor:pointer;font-weight:650}
+#film-casting .film-cast-body{display:grid;gap:.85rem;margin-top:.75rem}
+#film-casting .film-cast-body section{min-width:0;display:grid;gap:.5rem;border-top:1px solid var(--line,#495254);padding-top:.65rem}
+#film-casting h4,#film-casting p{margin:0}
+#film-casting .cast-top,#film-casting .cast-row{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap}
+#film-casting .cast-field{display:grid;gap:.2rem;min-width:0}
+#film-casting .cast-field span,#film-casting small{font-size:.85em}
+#film-casting select,#film-casting input:not([type=checkbox]),#film-casting audio{max-width:100%;min-width:0}
+#film-casting .cast-line{padding:.65rem;border-left:3px solid var(--accent,#a4c4ad);display:grid;gap:.3rem}
+#film-casting .cast-line details>*:not(summary){margin:.4rem .5rem .15rem 0}
+#film-casting input[type=checkbox]{width:auto;margin-right:.4rem}
+#film-casting .cast-notice:empty{display:none}
+#film-casting .is-error{color:var(--error,#ffb7ad)}
+#film-casting[aria-busy=true]{cursor:progress}
+@media(max-width:600px){#film-casting .cast-row>*{flex:1 1 12rem}#film-casting select{width:100%}}
+#film-casting .film-cast-panel.is-embedded{margin:0;border:0;padding:0;background:transparent}
+
+#film-casting { container-type:inline-size; }
+#film-casting .cast-top { align-items:center; }
+#film-casting label.cast-toggle { display:inline-flex; align-items:center; gap:.4rem; margin:0; font-size:inherit; }
+#film-casting .cast-toggle input { margin:0; accent-color:var(--accent); }
+#film-casting .cast-line { background:var(--surface); border-radius:0 .4rem .4rem 0; }
+#film-casting .film-cast-body section>a { justify-self:start; font-size:.9em; }
+#film-casting .film-cast-body section>button { justify-self:start; }
+@container(min-width:52rem) {
+  #film-casting .film-cast-body { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.4rem; }
+  #film-casting .film-cast-body>section { grid-auto-rows:max-content; align-content:start; }
+  #film-casting .film-cast-body>:not(section) { grid-column:1/-1; }
+}

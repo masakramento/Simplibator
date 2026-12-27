@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simplibator HUB | Simplibator Studio</title>
+  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/hub-videos.css">
+  <script type="module" src="/hub-videos.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en">English</option><option value="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page">
+    <nav class="crumbs"><a href="/projects.html" data-i18n="navigation.projects">Projects</a> / Simplibator HUB</nav>
+    <section class="page-intro"><h1 data-i18n="title"></h1><p data-i18n="intro"></p></section>
+    <div class="projects-layout">
+      <div class="library">
+        <section class="app-panel">
+          <div class="panel-top">
+            <div class="panel-heading"><h2 data-i18n="scope"></h2><p data-i18n="only"></p></div>
+            <button type="button" class="action action-secondary action-compact" id="all" disabled data-i18n="all"></button>
+          </div>
+          <div id="projects"></div>
+        </section>
+        <section class="app-panel" id="previews">
+          <div class="panel-top">
+            <h2 data-i18n="previews"></h2>
+            <button type="button" class="action action-secondary action-compact" id="reload" disabled data-i18n="refresh"></button>
+          </div>
+          <p data-i18n="previewHelp"></p>
+          <div class="pickers">
+            <label><span class="field-label" data-i18n="project"></span><select id="project" disabled></select></label>
+            <label><span class="field-label" data-i18n="video"></span><select id="video" disabled></select></label>
+          </div>
+          <div class="panel-state">
+            <button type="button" class="action action-workspace" id="protect" disabled data-i18n="protect"></button>
+            <button type="button" class="action action-secondary" id="restore" hidden data-i18n="restore"></button>
+            <strong id="access"></strong>
+          </div>
+          <p id="previewStatus" class="status-text" role="status"></p>
+          <p data-i18n="previewNote"></p>
+        </section>
+        <section class="app-panel" id="requests" hidden>
+          <h2 data-i18n="requests"></h2>
+          <p data-i18n="requestHelp"></p>
+          <div id="requestList"></div>
+          <p id="requestError" class="status-text is-error" role="alert"></p>
+        </section>
+      </div>
+      <section class="app-panel" id="pairing">
+        <h2 id="state" role="status"></h2>
+        <form id="website" autocomplete="off" hidden>
+          <a class="domain" href="https://simplibator.com/" rel="noopener noreferrer" target="_blank">simplibator.com ↗</a>
+          <p data-i18n="joinIntro"></p>
+          <div id="install" hidden>
+            <p data-i18n="installText"></p>
+            <button type="button" class="action action-secondary" id="prepare" data-i18n="prepare"></button>
+          </div>
+          <label><span data-i18n="ticket"></span>
+            <input id="ticket" type="password" minlength="32" maxlength="32" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+          <fieldset id="webExtras">
+            <legend data-i18n="extras"></legend>
+            <label class="consent"><input type="checkbox" id="webTracks"><span data-i18n="tracks"></span></label>
+            <label class="consent"><input type="checkbox" id="webGames"><span data-i18n="games"></span></label>
+            <small data-i18n="noStems"></small>
+          </fieldset>
+          <small data-i18n="relayInfo"></small>
+          <label class="consent"><input type="checkbox" id="webConsent" required><span data-i18n="confirm"></span></label>
+          <button type="submit" class="action action-primary" id="join" disabled data-i18n="connect"></button>
+        </form>
+        <details id="pilotPanel" hidden>
+        <summary data-i18n="pilotLabel"></summary>
+        <p data-i18n="pilot" id="pilotHelp"></p>
+        <p id="instructions" data-i18n="instructions"></p>
+        <a class="action action-workspace" rel="noopener noreferrer" target="_blank" id="open" data-i18n="open"></a>
+        <form id="link" hidden>
+          <label><span data-i18n="name"></span><input id="account" type="text" autocomplete="off" required maxlength="32" spellcheck="false"></label>
+          <label><span data-i18n="code"></span><input id="code" type="password" maxlength="32" autocomplete="off" required></label>
+          <label class="consent"><input type="checkbox" id="mobile" autocomplete="off"><span data-i18n="mobile"></span></label>
+          <fieldset id="extras" hidden disabled>
+            <legend data-i18n="extras"></legend>
+            <label class="consent"><input type="checkbox" id="tracks" autocomplete="off"><span data-i18n="tracks"></span></label>
+            <label class="consent"><input type="checkbox" id="games" autocomplete="off"><span data-i18n="games"></span></label>
+            <small data-i18n="noStems"></small>
+          </fieldset>
+          <label class="consent"><input type="checkbox" id="consent" required><span data-i18n="confirm"></span></label>
+          <button class="action action-primary" id="connect" disabled data-i18n="connect"></button>
+        </form>
+        </details>
+        <div id="linked" hidden>
+          <p id="owner"></p>
+          <p id="session"></p>
+          <p id="permissions" hidden></p>
+          <div id="phone" hidden>
+            <p data-i18n="sendInfo"></p>
+            <button class="action action-primary" type="button" id="invite" data-i18n="invite"></button>
+            <div id="invitation" hidden>
+              <p data-i18n="scan"></p>
+              <canvas id="qr" width="0" height="0" data-i18n-label="qrLabel" role="img"></canvas>
+              <strong id="digits" dir="ltr"></strong>
+              <span id="expires"></span>
+              <details id="fallback">
+                <summary data-i18n="manual"></summary>
+                <code id="address" dir="ltr"></code>
+              </details>
+            </div>
+            <p id="mail" role="status"></p>
+            <button class="action action-secondary" type="button" id="hide" hidden data-i18n="hide"></button>
+          </div>
+          <button class="action action-secondary" id="stop" type="button" data-i18n="stop"></button>
+        </div>
+        <p id="error" class="status-text is-error" role="alert"></p>
+      </section>
+    </div>
+  </main>
+</body></html>

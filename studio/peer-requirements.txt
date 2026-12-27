@@ -1,0 +1,9 @@
+# Additional RTC wheels for the Windows x64 CPython 3.13 desktop. See docs/HUB_VIDEOS.md.
+aioice==0.15.1 --hash=sha256:f1830fde71051f2cd91405c8a306a263be55967c65da248495380f53c56aca55
+aiortc==1.17.2 --hash=sha256:905a300c98cd03b3f4c3996c8f00a1c0311df552a060a3caf08b87f935ecaa22
+dnspython==2.9.2 --hash=sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8
+google-crc32c==1.9.1 --hash=sha256:0fb674353f0fcfacebd2c3813bc2d782a03e95c96819ef1a0d23752ee65c1815
+ifaddr==0.2.0 --hash=sha256:085e0305cfe6f16ab12d72e2024030f5d52674afad6911bb1eee207177b8a748
+pyee==16.1.0 --hash=sha256:45aaa35313906a780c539bd640ffba106d86dd63d3fd46b76d718bd611682995
+pylibsrtp==1.1.0 --hash=sha256:0090ad6c0e8452abd1573a6ec017770d815c16f44de682212886e43f099119db
+pyOpenSSL==26.5.1 --hash=sha256:4bac4bdf7c4a8004318afbf6291b0a67da0ac5c83c70a277215cd7a846f5df1c

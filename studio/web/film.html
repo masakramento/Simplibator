@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film editor | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./film.css">
+  <script type="module" src="./film.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <span class="local-status" data-i18n="navigation.local">Local storage</span>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option>
+        <option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="project-page film-page">
+    <nav class="crumbs" aria-label="Project navigation" data-i18n-label="film.navigation">
+      <a href="/projects.html" data-i18n="navigation.projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span id="project-label" aria-current="page"></span>
+    </nav>
+    <div class="film-heading">
+      <h1 id="page-title" data-i18n="film.editor">Film editor</h1>
+      <div class="film-heading-actions">
+        <a href="./publishing.html" class="action action-secondary" data-i18n="social.open">Publishing</a>
+        <a href="./director.html" id="director-link" class="action action-primary" data-i18n="film.director" hidden>Film Director</a>
+        <a href="./characters.html" id="characters-link" class="action action-secondary" hidden>Characters &amp; LoRA</a>
+        <a href="./?tool=ltx25" id="video-link" class="action action-secondary" data-i18n="film.generateVideo" hidden>Generate with LTX 2.5</a>
+        <a href="./assets.html" id="media-link" class="action action-secondary" data-i18n="project.media" hidden>Media library</a>
+      </div>
+    </div>
+
+    <section class="app-panel film-load" id="film-load" aria-labelledby="film-load-title">
+      <h2 id="film-load-title" data-i18n="film.loading">Opening editor…</h2>
+      <p class="status-text is-error" id="film-load-error" role="alert"></p>
+      <button type="button" class="action action-secondary" id="retry-load" data-i18n="action.retry" hidden>Try again</button>
+    </section>
+
+    <div id="film-editor" hidden>
+      <section class="film-tools app-panel" aria-label="Cut settings" data-i18n-label="film.settings">
+        <div class="format-tools">
+          <label class="field-label">
+            <span data-i18n="film.ratio">Aspect ratio</span>
+            <select id="film-ratio">
+              <option value="16:9" data-i18n="film.landscape">16:9 · Landscape</option>
+              <option value="9:16" data-i18n="film.portrait">9:16 · Portrait</option>
+              <option value="1:1" data-i18n="film.square">1:1 · Square</option>
+            </select>
+          </label>
+          <label class="field-label">
+            <span data-i18n="film.fps">Frame rate</span>
+            <select id="film-fps">
+              <option value="24">24</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+              <option value="30000/1001" data-i18n="film.rational">30000/1001 (29.97)</option>
+              <option value="60">60</option>
+            </select>
+          </label>
+          <label class="field-label">
+            <span>
+              <span data-i18n="film.resolution">Resolution</span>
+              <output id="film-output-size" for="film-ratio film-resolution">1280 × 720</output>
+            </span>
+            <select id="film-resolution">
+              <option value="720p">720p</option>
+              <option value="1080p">1080p</option>
+            </select>
+          </label>
+        </div>
+        <div class="cut-actions">
+          <span class="cut-state" id="cut-state" role="status"></span>
+          <button type="button" class="action action-secondary" id="save-cut" data-i18n="film.save" disabled>Save cut</button>
+          <button type="button" class="action action-primary" id="export-cut" data-i18n="film.export" disabled>Export MP4</button>
+          <a id="arm-cut" class="action action-secondary" data-i18n="social.after" hidden>Publish after export</a>
+        </div>
+        <div class="cut-feedback">
+          <p class="status-text" id="cut-message" role="status" aria-live="polite"></p>
+          <button type="button" class="action action-secondary action-compact" id="reload-cut" data-i18n="film.reload" hidden>Load saved cut</button>
+        </div>
+      </section>
+
+      <div class="film-grid">
+        <section class="app-panel source-panel" aria-labelledby="sources-title">
+          <div class="panel-top">
+            <h2 id="sources-title" data-i18n="film.sources">Sources</h2>
+            <button type="button" class="action action-secondary action-compact" id="refresh-sources" data-i18n="film.refresh">Refresh</button>
+          </div>
+          <label class="sr" for="source-search" data-i18n="film.search">Search sources</label>
+          <input type="search" id="source-search" maxlength="100" placeholder="Search sources" data-i18n-placeholder="film.search">
+          <p class="status-text source-status" id="source-status" role="status"></p>
+          <ul class="source-list" id="source-list"></ul>
+          <a class="action action-secondary import-link" id="import-media" href="./assets.html" data-i18n="film.import" hidden>Import media</a>
+        </section>
+
+        <section class="app-panel viewer-panel" aria-labelledby="preview-title">
+          <div class="panel-top">
+            <div class="panel-heading">
+              <h2 id="preview-title" data-i18n="film.preview">Clip preview</h2>
+              <p id="preview-label"></p>
+            </div>
+            <button type="button" class="action action-primary action-compact" id="use-source" disabled hidden></button>
+          </div>
+          <div class="film-preview" id="film-preview">
+            <div class="preview-composition" id="preview-composition" data-ratio="16:9" hidden>
+              <div id="preview-player"></div>
+              <p class="preview-title-overlay" id="preview-title-overlay" hidden></p>
+              <p class="preview-subtitle-overlay" id="preview-subtitle-overlay" hidden></p>
+            </div>
+            <p class="preview-empty" id="preview-empty" data-i18n="film.previewEmpty">Select a source or a scene to preview it.</p>
+          </div>
+          <p class="status-text preview-feedback" id="preview-feedback" role="status"></p>
+          <div class="preview-transport" id="preview-transport" hidden>
+            <button type="button" class="action action-secondary action-compact" id="preview-play" data-i18n="film.play">Play</button>
+            <label class="sr" for="preview-frame" data-i18n="film.playhead">Source frame</label>
+            <input id="preview-frame" type="range" min="0" max="0" step="1" value="0">
+            <output id="preview-time" for="preview-frame"></output>
+          </div>
+        </section>
+
+        <section class="app-panel inspect-panel" aria-labelledby="inspect-title">
+          <h2 id="inspect-title" data-i18n="film.edit">Edit scene</h2>
+          <p class="status-text inspector-hint" id="inspect-empty" data-i18n="film.inspectEmpty">Add a visual source or select a scene to edit its trim and text.</p>
+          <div id="scene-details" hidden>
+            <p id="scene-source" class="inspector-source"></p>
+            <div class="frame-fields">
+              <label class="field-label">
+                <span data-i18n="film.trimStart">Start frame</span>
+                <input type="number" id="scene-start" min="0" step="1" inputmode="numeric" aria-describedby="frame-rule scene-timing">
+              </label>
+              <label class="field-label">
+                <span data-i18n="film.trimEnd">End frame</span>
+                <input type="number" id="scene-end" min="1" step="1" inputmode="numeric" aria-describedby="frame-rule scene-timing">
+              </label>
+            </div>
+            <p class="status-text inspector-hint" id="frame-rule" data-i18n="film.frameRule">The start is included. The end is the first frame after the scene.</p>
+            <p class="status-text inspector-hint" id="scene-timing"></p>
+            <label class="field-label">
+              <span data-i18n="film.sceneTitle">Title</span>
+              <textarea rows="1" id="scene-title" maxlength="120"></textarea>
+            </label>
+            <label class="field-label">
+              <span data-i18n="film.sceneSubtitle">Subtitle</span>
+              <textarea rows="2" id="scene-subtitle" maxlength="280"></textarea>
+            </label>
+            <div class="scene-actions">
+              <button type="button" class="action action-secondary action-compact" id="move-earlier" data-i18n="film.moveEarlier">Move earlier</button>
+              <button type="button" class="action action-secondary action-compact" id="move-later" data-i18n="film.moveLater">Move later</button>
+              <button type="button" class="action action-remove action-compact" id="remove-scene" data-i18n="film.removeScene">Remove scene</button>
+            </div>
+          </div>
+          <div id="audio-details" hidden>
+            <p id="audio-source" class="inspector-source"></p>
+            <div class="frame-fields">
+              <label class="field-label">
+                <span data-i18n="film.audioTrim">Trim start</span>
+                <input type="number" id="audio-start" min="0" step="1" inputmode="numeric" aria-describedby="audio-timing">
+              </label>
+              <label class="field-label">
+                <span data-i18n="film.audioOffset">Timeline offset</span>
+                <input type="number" id="audio-offset" min="0" step="1" inputmode="numeric" aria-describedby="audio-timing">
+              </label>
+            </div>
+            <p class="status-text inspector-hint" id="audio-timing"></p>
+            <label class="field-label volume-field">
+              <span data-i18n="film.gain">Volume</span>
+              <output id="audio-gain-value" for="audio-gain"></output>
+              <input type="range" id="audio-gain" min="0" max="100" step="1">
+            </label>
+            <button type="button" class="action action-remove action-compact" id="remove-audio" data-i18n="film.removeAudio">Remove soundtrack</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="app-panel sequence-panel" aria-labelledby="sequence-title">
+        <div class="panel-top">
+          <h2 id="sequence-title" data-i18n="film.sequence">Scene sequence</h2>
+          <p id="sequence-total" class="sequence-total"></p>
+        </div>
+        <p id="sequence-empty" class="sequence-empty" data-i18n="film.sequenceEmpty">Select an image or video, then add it to the sequence.</p>
+        <ol class="sequence-list" id="sequence-list"></ol>
+        <div class="soundtrack-strip">
+          <h3 data-i18n="film.soundtrack">Soundtrack</h3>
+          <p id="soundtrack-empty" class="status-text" data-i18n="film.soundtrackEmpty">Choose an audio source to add music or narration.</p>
+          <button type="button" class="soundtrack-item" id="soundtrack-item" aria-pressed="false" hidden>
+            <span class="soundtrack-name" id="soundtrack-name"></span>
+            <span id="soundtrack-range"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="app-panel export-panel" aria-labelledby="export-title">
+        <div class="panel-top">
+          <div class="panel-heading">
+            <h2 id="export-title" data-i18n="film.latest">Latest export</h2>
+            <p id="export-info"></p>
+          </div>
+          <div class="export-downloads" id="export-downloads" hidden>
+            <a class="action action-secondary action-compact" id="download-film" data-i18n="film.download">Download MP4</a>
+            <a id="publish-cut" class="action action-secondary action-compact" data-i18n="social.postVideo">Publish video</a>
+            <a class="action action-secondary action-compact" id="download-subtitles" data-i18n="film.downloadSubtitles" hidden>Download SRT</a>
+          </div>
+        </div>
+        <p id="export-status" class="status-text" role="status"></p>
+        <video id="export-preview" controls preload="metadata" playsinline hidden></video>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

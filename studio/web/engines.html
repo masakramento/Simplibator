@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engines | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./engines.css">
+  <script type="module" src="./engines.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option>
+        <option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page engine-page">
+    <div class="page-intro engine-intro">
+      <div>
+        <h1 data-i18n="engines.title">Local engines</h1>
+        <p data-i18n="engines.description">Check tools, model files and the workflows this Studio can run.</p>
+      </div>
+      <button id="refresh-engines" class="action action-secondary" type="button" data-i18n="engines.refresh">
+        Refresh checks
+      </button>
+    </div>
+    <p id="engine-status" class="status-text" role="status" aria-live="polite"></p>
+    <div id="engine-catalog" class="engine-catalog" hidden>
+      <section class="app-panel" aria-labelledby="runtime-title">
+        <h2 id="runtime-title" data-i18n="engines.runtime">Installed tools</h2>
+        <ul class="engine-grid" id="engine-runtime"></ul>
+      </section>
+      <section class="app-panel" aria-labelledby="actions-title">
+        <h2 id="actions-title" data-i18n="engines.actions">Creative actions</h2>
+        <ul class="engine-actions" id="engine-actions"></ul>
+      </section>
+      <section class="app-panel" aria-labelledby="models-title">
+        <h2 id="models-title" data-i18n="engines.models">Model files</h2>
+        <div class="engine-models" id="engine-models"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

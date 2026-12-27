@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media library | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <script type="module" src="./assets.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Simplibator <span class="brand-sub">Studio</span></span>
+    </a>
+    <div class="studio-tools">
+      <span class="local-status" data-i18n="navigation.local">Local storage</span>
+      <label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select">
+        <option value="en" lang="en">English</option>
+        <option value="uk" lang="uk">Українська</option>
+      </select>
+    </div>
+  </header>
+  <main class="project-page" id="media-workspace">
+    <nav class="crumbs" aria-label="Project navigation" data-i18n-label="media.breadcrumb">
+      <a href="/projects.html" data-i18n="navigation.projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span id="project-label" aria-current="page"></span>
+    </nav>
+    <section class="page-intro media-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title" data-i18n="project.media">Media library</h1>
+        <p id="project-summary"></p>
+      </div>
+      <div class="metadata-actions">
+        <a href="./phone.html" class="action action-secondary" data-i18n="phone.open">To phone</a>
+        <a href="./publishing.html" class="action action-secondary" data-i18n="social.open">Publishing</a>
+        <a href="/engines.html" id="open-engines" class="action action-secondary" data-i18n="media.engines">Engines</a>
+        <a href="./" id="open-workspace" class="action action-secondary" hidden>Open workspace</a>
+        <a href="./film.html" id="open-film" class="action action-primary" data-i18n="media.editFilm" hidden>Edit film</a>
+      </div>
+    </section>
+    <section class="app-panel workspace-error" id="workspace-state" hidden aria-labelledby="workspace-error">
+      <h2 id="workspace-error" data-i18n="media.loadError">Could not open this media library</h2>
+      <p class="status-text is-error" id="workspace-error-message" role="alert"></p>
+      <button class="action action-secondary" type="button" id="retry-workspace" data-i18n="action.retry">Try again</button>
+    </section>
+    <div class="media-layout" id="media-layout">
+      <section class="app-panel media-library" aria-labelledby="files-title">
+        <div class="panel-top">
+          <div class="panel-heading">
+            <h2 id="files-title" data-i18n="media.files">Files</h2>
+            <p id="asset-count"></p>
+          </div>
+        </div>
+        <div class="import-panel" id="media-drop" aria-describedby="supported-files">
+          <button type="button" class="action action-primary" id="import-file" data-i18n="media.import" disabled>Import media</button>
+          <input type="file" id="media-file" accept=".png,.jpg,.jpeg,.webp,.mp4,.webm,.wav,.mp3" hidden>
+          <p data-i18n="media.drop">Or drop a file here</p>
+          <p id="supported-files" class="file-limits" data-i18n="media.supported">PNG, JPG, WebP, MP4, WebM, WAV, MP3 · 128 MiB max</p>
+        </div>
+        <p class="status-text import-status" id="import-status" role="status" aria-live="polite"></p>
+        <label class="sr" for="asset-search" data-i18n="media.search">Search files</label>
+        <input id="asset-search" class="asset-search" type="search" maxlength="100" placeholder="Search files" data-i18n-placeholder="media.search" disabled>
+        <p class="asset-list-status" id="asset-list-status" role="status" aria-live="polite"></p>
+        <ul class="asset-list" id="asset-list"></ul>
+      </section>
+      <section class="app-panel inspector-panel" aria-label="Preview" data-i18n-label="media.preview">
+        <div class="inspector-empty" id="inspector-empty">
+          <span class="empty-frame" aria-hidden="true"></span>
+          <h2 data-i18n="media.preview">Preview</h2>
+          <p id="selection-status"></p>
+        </div>
+        <div class="asset-inspector" id="asset-inspector" hidden>
+          <div class="panel-top">
+            <div class="panel-heading">
+              <h2 id="asset-title"></h2>
+              <p id="asset-type"></p>
+            </div>
+            <a class="action action-secondary action-compact" id="download-file" data-i18n="media.download">Download original</a>
+            <a id="publish-asset" class="action action-secondary action-compact" data-i18n="social.postVideo" hidden>Publish video</a>
+          </div>
+          <div class="media-preview" id="media-preview"></div>
+          <p class="status-text preview-state" id="preview-status" role="status"></p>
+          <form id="asset-metadata" class="metadata-form">
+            <label class="field-label" for="asset-name" data-i18n="media.name">Display name</label>
+            <input id="asset-name" type="text" maxlength="100" required>
+            <label class="field-label" for="asset-notes" data-i18n="media.notes">Notes</label>
+            <textarea id="asset-notes" maxlength="4000" rows="3" placeholder="Describe this asset’s role in the project" data-i18n-placeholder="media.notesPlaceholder"></textarea>
+            <div class="metadata-actions">
+              <button type="submit" class="action action-primary action-compact" id="save-metadata" data-i18n="media.save" disabled>Save details</button>
+              <button type="button" class="action action-secondary action-compact" id="reload-metadata" data-i18n="media.reload" hidden>Load saved details</button>
+              <p class="status-text" id="metadata-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+          <details class="file-details">
+            <summary data-i18n="media.source">File details</summary>
+            <dl>
+              <dt data-i18n="media.originalName">Original name</dt><dd id="original-name"></dd>
+              <dt data-i18n="media.imported">Imported</dt><dd id="imported-date"></dd>
+              <dt data-i18n="media.revision">Revision</dt><dd id="asset-revision"></dd>
+              <dt>SHA-256</dt><dd><code id="asset-hash"></code></dd>
+            </dl>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

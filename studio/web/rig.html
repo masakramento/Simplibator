@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Редактор скелетів · Simplibator Studio</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./rig.css"><script type="module" src="./rig-ui.mjs"></script></head>
+<body class="rig-page">
+<header class="topbar"><a class="brand back-home" href="/projects.html"><span class="logo" aria-hidden="true"><b></b><b></b><b></b></span>Simplibator Studio</a><span class="top-divider"></span><span class="project-label">Скелет</span><a class="news-link" href="./animations.html">Бібліотека анімацій</a><a class="news-link" href="./">← До майстерні</a></header>
+<main id="rig-editor">
+  <div class="rig-heading"><div><div class="eyebrow">Скелет</div><h1>Створити / редагувати скелет</h1></div><button class="primary" id="save-rig" type="button">Зберегти версію</button></div>
+  <div class="rig-projectbar"><label>Скелет<select id="rig-file" aria-label="Вибрати скелет"></select></label><button id="new-rig">＋ Створити скелет</button><button id="new-human">Шаблон людини</button><button id="bind-mesh">Прив’язати сітку</button><button id="mesh-preview" hidden>Огляд моделі</button><button id="library-rig">Додати до бібліотеки</button><button id="export-json">Експорт JSON</button><button id="export-glb">Експорт GLB</button><button id="export-blend">Експорт Blender</button><span id="save-status" role="status"></span></div>
+  <div class="rig-grid">
+    <section class="rig-stage panel" aria-label="Полотно скелета">
+      <div class="rig-toolbar"><div class="toolset"><button data-tool="select">Вибрати</button><button data-tool="line">＋ Додати лінію</button><button data-tool="pan">Панорама</button></div><label class="snap-checkbox"><input type="checkbox" id="snap" checked> Прив’язка курсора</label><select id="edit-mode" aria-label="Що редагувати"><option value="geometry">Геометрія</option><option value="pose">Поза в кадрі</option></select></div>
+      <div class="rig-viewport"><svg id="drawing" role="img" aria-label="Полотно скелета" tabindex="0"></svg><div class="view-controls"><button id="zoom-out" title="Зменшити">−</button><button id="fit" title="Умістити скелет">Умістити</button><button id="zoom-in" title="Збільшити">＋</button></div><span id="view-label"></span></div>
+      <div class="rig-baseline"><span id="canvas-hint"></span><div class="undo-group"><button id="undo" title="Ctrl+Z">↶ Скасувати</button><button id="redo" title="Ctrl+Shift+Z">↷ Повторити</button></div></div>
+    </section>
+    <aside class="rig-side panel"><div class="side-title"><h2>Кістки</h2><span id="bone-count" class="count"></span></div><div id="bones"></div><div class="selection-fields"><div id="point-selection"></div><label>Назва кістки<input id="bone-name" maxlength="120"></label><label>Колір<input type="color" id="bone-color"></label><button id="remove-selection">Видалити вибране</button></div><details><summary>Версії скелета</summary><div id="rig-versions"></div></details></aside>
+    <section class="timeline panel"><div class="timeline-head"><h2>Анімація</h2><select id="clips" aria-label="Вибрати анімацію"></select><button id="add-clip">＋ Анімація</button></div>
+      <div class="transport"><button id="play">▶ Пуск</button><button id="stop">■ Стоп</button><label>Час, с<input id="time" type="number" min="0" step="0.01"></label><label>Тривалість, с<input id="duration" type="number" min="0.1" step="0.1"></label><label class="loop"><input id="loop" type="checkbox"> Цикл</label></div>
+      <label class="sr" for="scrub">Позиція на таймлайні</label><input id="scrub" type="range" min="0" step=".005">
+      <div id="timeline-ticks"></div>
+      <div class="tabbar" role="tablist" aria-label="Параметри кістки"><button role="tab" data-tab="motion">Рух</button><button role="tab" data-tab="speed">Швидкість</button><button role="tab" data-tab="length">Довжина</button><button role="tab" data-tab="parent">Прив’язка</button></div>
+      <div id="inspector"></div>
+    </section>
+  </div>
+</main>
+<dialog id="rig-dialog"><div class="dialog-head"><h2 id="rig-dialog-title"></h2><button id="rig-dialog-close" class="icon-button" aria-label="Закрити">×</button></div><div id="rig-dialog-content"></div></dialog>
+<div id="rig-message" role="status" aria-live="polite" hidden></div>
+</body></html>

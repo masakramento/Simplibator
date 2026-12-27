@@ -1,0 +1,19 @@
+#direction-panel { margin-bottom: 1rem; }
+#direction-panel h2, #clip-audio-panel h3 { margin: 0 0 .65rem; }
+.direction-modes, .direction-options, .clip-tools, .beat-row, .direction-approval { display: flex; align-items: end; gap: .65rem; flex-wrap: wrap; }
+.direction-modes button[aria-pressed="true"] { border-color: var(--accent, #89a8ff); box-shadow: inset 0 -3px var(--accent, #89a8ff); font-weight: 700; }
+.direction-options label, .clip-tools label, #shot-direction-fields label { display: grid; gap: .35rem; }
+#clip-audio-panel { margin-top: 1rem; border-top: 1px solid var(--line,#536272); padding-top: 1rem; }
+#clip-audio-panel audio { display: block; margin: .65rem 0; width: min(100%,32rem); }
+#clip-audio-panel details, #shot-direction-panel { padding: .65rem 0; }
+#clip-audio-panel summary, #shot-direction-panel summary { cursor: pointer; }
+#direction-description, #clip-status { margin: .55rem 0 .85rem; }
+.clip-tools input[type=number], .beat-row input[type=number] { width: 6.4rem; }
+.beat-row { margin: .6rem 0; }
+.beat-row label:last-of-type { flex: 1 1 14rem; }
+.beat-row textarea, #shot-direction-fields textarea { width: 100%; box-sizing: border-box; }
+#shot-direction-fields { display: grid; gap: .5rem; padding: .65rem 0; }
+#direction-consent pre, #shot-direction-fields pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 38vh; overflow: auto; }
+#clip-audio-panel [role=status] { white-space: pre-wrap; }
+#clip-audio-panel [hidden], #shot-direction-panel[hidden], #soundtrack-fields[hidden] { display: none; }
+@media(max-width:560px){.direction-options label, .clip-tools label { max-width: 100%; } .clip-tools select { max-width:100%; } .direction-modes { gap:.35rem; }}

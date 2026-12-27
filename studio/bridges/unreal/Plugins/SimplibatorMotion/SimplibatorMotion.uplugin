@@ -1,0 +1,14 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "0.1",
+    "FriendlyName": "Simplibator Motion",
+    "Description": "Import a pinned Studio character and motion into this Unreal project.",
+    "Category": "Animation",
+    "CanContainContent": true,
+    "IsBetaVersion": true,
+    "Plugins": [
+        {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"]}
+    ]
+}

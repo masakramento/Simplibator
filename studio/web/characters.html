@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character workshop | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css"><link rel="stylesheet" href="./film-characters.css">
+  <link rel="stylesheet" href="./character-motion.css">
+  <script type="module" src="./film-characters.mjs"></script>
+</head><body>
+<header class="studio-bar">
+  <a class="studio-brand" href="/projects.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Simplibator <span class="brand-sub">Studio</span></span></a>
+  <div class="studio-tools"><label class="sr" for="language-select">Interface language</label><select class="language-select" id="language-select"><option value="en">English</option><option value="uk">Українська</option></select></div>
+</header>
+<main class="project-page cw-page">
+  <nav class="crumbs"><a href="/projects.html" data-i18n="navigation.projects">Projects</a><span>/</span><a href="./film.html" id="film-name"></a><span>/</span><a href="./director.html" data-cw="director"></a></nav>
+  <header class="cw-head"><h1 data-cw="title">Character workshop</h1><a href="./director.html#film-casting" class="action action-secondary" data-cw="cast"></a></header>
+  <p id="notice" class="cw-notice" role="status" aria-live="polite"></p>
+  <div class="cw-layout">
+    <aside class="app-panel cw-side"><h2 data-cw="characters"></h2><div id="people"></div>
+      <button class="action action-primary" id="new" type="button" data-cw="new"></button></aside>
+    <section class="app-panel cw-content" id="workspace">
+      <div id="empty" data-cw="empty"></div>
+      <div id="character" hidden>
+        <div class="cw-title"><div class="cw-identity"><button class="cw-portrait" id="portrait" type="button" hidden><img alt=""></button><div><h2 id="name"></h2><small id="identity"></small></div></div><button class="action action-secondary" id="edit" type="button" data-cw="edit"></button></div>
+        <div class="cw-tabs"><button id="tab-samples" type="button" data-cw="sheet"></button><button id="tab-training" type="button" data-cw="training"></button><button id="tab-motion" type="button" data-cw="motion"></button></div>
+        <div id="samples">
+          <div class="cw-section"><h3 data-cw="capture"></h3>
+            <div class="cw-fields"><label><span data-cw="group"></span><select id="group"></select></label>
+            <label id="detail-label" hidden><span data-cw="detail"></span><input id="detail" maxlength="90"></label>
+            <label><span data-cw="angle"></span><select id="angle"></select></label>
+            <label><span data-cw="anchor"></span><select id="anchor"></select></label></div>
+            <p id="coverage" class="cw-note"></p>
+            <label class="cw-block"><span data-cw="prompt"></span><textarea id="prompt" rows="3" maxlength="1200"></textarea></label>
+            <div class="cw-actions"><button class="action action-secondary" id="suggest" type="button" data-cw="suggest"></button>
+              <button class="action action-primary" id="generate" type="button" data-cw="one"></button>
+              <button class="action action-secondary" id="batch" type="button" data-cw="batch"></button></div>
+            <details><summary data-cw="genOptions"></summary><div class="cw-fields cw-extra">
+              <label><span data-cw="adapter"></span><select id="gen-adapter"></select></label>
+              <label><span data-cw="strength"></span><input type="number" id="strength" min="0" max="1.5" step=".05" value=".8"></label>
+              <label><span data-cw="denoise"></span><input type="number" id="denoise" min=".15" max=".95" step=".01" value=".56"></label>
+              <label><span data-cw="seed"></span><input type="number" id="seed" min="0" max="2147483647" step="1"></label></div></details>
+            <div id="capture-job" role="status"></div>
+          </div>
+          <div class="cw-section"><h3 data-cw="addMedia"></h3>
+            <div class="cw-fields"><label><span data-cw="fromProject"></span><select id="source"></select></label>
+              <label><span data-cw="sourceNote"></span><input id="source-note" maxlength="260"></label></div>
+            <div class="cw-actions"><button id="attach" type="button" class="action action-secondary" data-cw="attach"></button>
+              <label class="action action-secondary cw-file"><span data-cw="upload"></span><input id="upload" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" multiple></label></div>
+            <details><summary data-cw="clips"></summary><div class="cw-fields cw-extra">
+              <label><span data-cw="frame"></span><input type="number" id="frame" min="0" max="216000" value="0"></label>
+              <button type="button" class="action action-secondary" id="extract" data-cw="extract"></button>
+              <label><span data-cw="take"></span><select id="take"></select></label>
+              <button type="button" class="action action-secondary" id="attach-take" data-cw="attachTake"></button></div></details>
+          </div>
+          <div class="cw-section"><div class="cw-title"><h3 data-cw="review"></h3><label><span class="sr" data-cw="filter"></span><select id="filter"></select></label></div>
+          <p class="cw-note" data-cw="reviewHelp"></p><div id="gallery" class="cw-gallery"></div></div>
+        </div>
+        <div id="training" hidden></div>
+        <div id="motion" hidden></div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="metadata"><form id="metadata-form"><h2 id="metadata-title"></h2>
+  <label><span data-cw="name"></span><input required id="character-name" maxlength="80"></label>
+  <label><span data-cw="visual"></span><textarea id="description" rows="3" maxlength="1000"></textarea></label>
+  <label><span data-cw="trigger"></span><input id="trigger" maxlength="40" placeholder="smpLanternBird"></label>
+  <p class="cw-note" data-cw="triggerHelp"></p><p class="cw-notice" id="metadata-error" role="status"></p>
+  <div class="cw-actions"><button type="submit" class="action action-primary" data-cw="save"></button><button type="button" id="close" class="action action-secondary" data-cw="cancel"></button></div>
+</form></dialog>
+<dialog id="sample-view" aria-labelledby="sample-title">
+  <div class="cw-title"><h2 id="sample-title"></h2><button id="close-view" type="button" class="action action-secondary" data-cw="closeView"></button></div>
+  <img id="view-image" alt=""><p id="view-caption"></p>
+  <div class="cw-actions"><button id="view-prev" type="button" class="action action-secondary" data-cw="prev"></button><span id="view-count"></span><button id="view-next" type="button" class="action action-secondary" data-cw="next"></button><a id="view-file" download data-cw="original"></a></div>
+</dialog>
+</body></html>

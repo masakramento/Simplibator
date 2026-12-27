@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Бібліотека анімацій · Simplibator Studio</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./animations.css"><script type="module" src="./animations.mjs"></script></head>
+<body class="ani">
+<header class="topbar"><a class="brand" href="/projects.html"><span class="logo" aria-hidden="true"><b></b><b></b><b></b></span>Simplibator Studio</a><span class="top-divider"></span><span class="project-label">Бібліотека руху</span><a class="news-link" href="./rig.html">Редактор скелета</a><a class="news-link next" href="./">До майстерні ↗</a></header>
+<main><div class="atitle"><div><div class="eyebrow">Анімація персонажів</div><h1>Бібліотека анімацій</h1></div><div class="actions"><button id="retarget">Перенести на скелет</button><button id="import" class="primary">＋ Імпортувати</button></div></div>
+<div class="agrid">
+<aside class="panel library"><div class="blocktitle"><h2>Кліпи</h2><span id="clip-count" class="count"></span></div><div class="filters"><input id="search" type="search" placeholder="Пошук за назвою або тегом" aria-label="Пошук кліпів"><select id="collection-filter" aria-label="Колекція"></select><select id="category-filter" aria-label="Категорія"></select><button id="new-clip">＋ Новий кліп</button></div><div id="clips" class="alist"></div><div class="blocktitle thin"><h2>Скелети</h2></div><div id="rigs" class="alist"></div></aside>
+<div class="centercol">
+<section class="panel preview"><div class="pvhead"><div><span class="eyebrow">Перегляд 3D</span><h2 id="now-name">Оберіть кліп</h2></div><button id="fit" title="Умістити модель">Умістити</button></div>
+<div class="viewport"><canvas id="canvas" aria-label="3D-перегляд анімації"></canvas><p id="viewer-message" role="status"></p><span id="time-chip">0.00 с</span></div>
+<div class="pvbar"><div class="segments"><button id="edited" aria-pressed="true">Поточна</button><button id="original">Оригінал</button></div><label><input id="mesh" type="checkbox" checked> Модель</label><label><input id="skeleton" type="checkbox" checked> Скелет</label></div></section>
+<section class="panel timeline"><div class="blocktitle"><h2>Таймлайн</h2><span id="frame-label"></span></div>
+<div class="transport"><button id="prev-frame" aria-label="Попередній кадр">◀│</button><button id="play" class="primary">▶ Пуск</button><button id="stop">■ Стоп</button><button id="next-frame" aria-label="Наступний кадр">│▶</button><label>Час, с<input type="number" min="0" step=".001" id="seek"></label><label><input type="checkbox" id="loop"> Цикл</label><label>Темп<select id="speed"></select></label></div>
+<div class="ruler"><input type="range" min="0" max="1" step="any" id="scrub" aria-label="Позиція на таймлайні"><div id="tick-labels"></div></div>
+<div class="tabbar" role="tablist" aria-label="Редагування анімації"><button data-tab="keys" role="tab">Ключі</button><button data-tab="clip" role="tab">Кліп</button><button data-tab="info" role="tab">Відомості</button><button data-tab="versions" role="tab">Версії</button></div>
+<div id="editor-panel"></div></section>
+</div>
+<aside class="panel hier"><div class="blocktitle"><h2>Ієрархія</h2><span id="bone-count" class="count"></span></div><input id="bone-filter" type="search" placeholder="Знайти кістку" aria-label="Пошук кісток"><div id="bone-list"></div></aside>
+</div><footer class="savebar"><span id="status" role="status">Відкриваємо бібліотеку…</span><div><button id="undo" title="Ctrl+Z">↶ Скасувати</button><button id="redo" title="Ctrl+Shift+Z">↷ Повторити</button><button id="duplicate">Створити копію</button><button id="export">Експорт</button><button id="save" class="primary">Зберегти версію</button></div></footer>
+</main>
+<dialog id="a-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-button" aria-label="Закрити">×</button></div><div id="contents"></div></dialog>
+<div id="a-notice" hidden role="status" aria-live="polite"></div>
+</body></html>

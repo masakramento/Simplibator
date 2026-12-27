@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publishing | Simplibator Studio</title>
+  <link rel="stylesheet" href="./projects.css">
+  <link rel="stylesheet" href="./publishing.css">
+  <script type="module" src="./publishing.mjs"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <a class="studio-brand" href="/projects.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Simplibator <span class="brand-sub">Studio</span></span></a>
+    <div class="studio-tools"><label class="sr" for="language-select" data-i18n="navigation.language">Interface language</label>
+      <select class="language-select" id="language-select"><option value="en">English</option><option value="uk">Українська</option></select></div>
+  </header>
+  <main class="project-page publishing">
+    <nav class="crumbs"><a href="/projects.html" data-i18n="navigation.projects">Projects</a><span aria-hidden="true">/</span><a id="project-name" href="./assets.html"></a></nav>
+    <header class="page-intro publish-heading"><h1 data-i18n="social.open">Publishing</h1><a class="action action-secondary" href="#connections" id="manage" data-i18n="accounts">Accounts</a></header>
+    <p id="message" class="status-text" role="status" aria-live="polite"></p>
+    <form id="post-form">
+      <div class="publish-layout">
+        <section class="app-panel publish-panel">
+          <h2 data-i18n="video">Video</h2>
+          <div class="choice-strip" id="timing"><label><input type="radio" name="timing" value="ready" checked><span data-i18n="ready">Ready video</span></label>
+            <label><input type="radio" name="timing" value="next"><span data-i18n="next">After export</span></label></div>
+          <label class="field-label"><span id="source-label" data-i18n="source">Source</span><select id="source" required></select></label>
+          <video id="preview" controls playsinline preload="metadata" hidden></video>
+          <p id="source-info" class="muted"></p>
+          <a href="./director.html" id="edit-director" class="inline-link" data-i18n="director" hidden>Open Film Director</a>
+        </section>
+        <section class="app-panel publish-panel">
+          <h2 data-i18n="post">Post</h2>
+          <label class="field-label"><span data-i18n="title">Title</span><input id="title" maxlength="100" required></label>
+          <label class="field-label"><span data-i18n="description">Description</span><textarea id="description" rows="3" maxlength="5000"></textarea></label>
+          <label class="tick"><input id="ai" type="checkbox"><span data-i18n="synthetic">This video contains AI-generated or altered content</span></label>
+          <h3 data-i18n="destinations">Destinations</h3>
+          <div id="targets"></div>
+          <div id="review-choice">
+            <label class="tick"><input type="checkbox" id="telegram-review" checked><span data-i18n="reviewChoice">Approve in Telegram</span></label>
+            <a class="inline-link" href="/workflows.html#setup" data-i18n="reviewSetup">Pair Telegram</a>
+          </div>
+          <label class="tick approval"><input type="checkbox" id="authorize"><span id="authorization"></span></label>
+          <button class="action action-primary" type="submit" id="publish" disabled data-i18n="publish">Publish</button>
+        </section>
+      </div>
+    </form>
+    <details id="connections" class="app-panel publish-panel">
+      <summary data-i18n="connections">Connected accounts</summary><div id="account-host"></div>
+    </details>
+    <section id="queue" class="app-panel publish-panel">
+      <h2 data-i18n="history">Publication history</h2><p id="history-empty" class="muted" data-i18n="emptyHistory">No publications in this project yet.</p>
+      <ul id="history"></ul>
+    </section>
+  </main>
+</body>
+</html>

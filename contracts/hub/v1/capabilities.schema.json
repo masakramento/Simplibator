@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Simplibator HUB development capability response v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "service", "environment", "features"],
+  "properties": {
+    "apiVersion": { "const": 1 },
+    "service": { "const": "simplyhub" },
+    "environment": { "const": "development" },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity", "registry", "remoteJobs", "marketplace",
+        "sandboxFinance", "payments", "payouts", "farming"
+      ],
+      "properties": {
+        "identity": { "type": "boolean" },
+        "registry": { "type": "boolean" },
+        "remoteJobs": { "type": "boolean" },
+        "marketplace": { "type": "boolean" },
+        "sandboxFinance": { "type": "boolean" },
+        "payments": { "const": false },
+        "payouts": { "const": false },
+        "farming": { "type": "boolean" }
+      }
+    }
+  }
+}

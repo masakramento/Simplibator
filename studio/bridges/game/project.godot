@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="Переправа"
+run/main_scene="res://World.tscn"
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.64, 0.79, 0.86, 1)
