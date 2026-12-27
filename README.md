@@ -63,3 +63,9 @@ Read [LICENSE](LICENSE). Commercial redistribution and modification are permitte
 Read the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) before download, installation or use. The standard territory excludes the EU, UK, South Korea and US. [Request permission](https://platform.minimax.io/h3-license) where required. You are responsible for applicable rights. The desktop client offers a local email draft and a separate explicit download action. It never needs a mailbox password or license evidence. The H3 notice is included in supported Studio assistant prompts. No assistant is contacted just by opening Studio.
 
 Third-party notices are included alongside the model viewer, Three.js and the ACE workflow recipe. External providers have their own terms.
+
+## Confirm a phone on this PC
+
+Update Studio before pairing. After normal sign-in, enter the 16-character code shown on your own phone in Studio on your PC within two minutes. Do not approve a code sent by someone else. The updated PC checks the browser certificate before sharing the catalog or media. Approval lasts at most eight hours for the current link. Reconnecting with a new certificate requires another confirmation. Older builds lack this check.
+
+Verification: 50 Python client tests, 8 browser UI tests, a local Edge/WebRTC exercise with synthetic data, and Windows portable startup checks. Physical phone testing and independent review pending.

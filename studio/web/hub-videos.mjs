@@ -2,6 +2,15 @@ import {createLocalizer, initializeLanguage} from "./projects-i18n.mjs";
 import {origin, phoneInvitation} from "./join-phone.mjs";
 
 const terms = {
+  deviceGate:["Check your phone","Перевір телефон"],
+  deviceCheck:["Enter the code shown in the viewer on your own phone within two minutes. Reject unexpected requests. Only this browser will be trusted for this PC link, for up to eight hours.",
+    "Протягом двох хвилин введи код з екрана перегляду на своєму телефоні. Відхиляй несподівані запити. Довіра діє лише для цього браузера до відключення ПК, максимум вісім годин."],
+  deviceLabel:["Device code from phone","Код пристрою з телефона"],
+  allowDevice:["Trust this browser","Довіряти цьому браузеру"],
+  rejectDevice:["Reject","Відхилити"],
+  deviceTrusted:["Browser verified for this PC link. Disconnect the PC to forget it.","Браузер підтверджено. Щоб скасувати довіру, відключи ПК."],
+  deviceWait:["A new phone must show a device code. Return here to enter it before sharing.","На новому телефоні з’явиться код пристрою. Повернися сюди, щоб ввести його перед відкриттям доступу."],
+  deviceFailed:["Code incorrect or expired. Reconnect the phone.","Код хибний або прострочений. Підключи телефон ще раз."],
   title:["My PC in Simplibator HUB","Мій ПК у Simplibator HUB"],
   intro:["Watch and download selected media on your phone. Keep Studio running on this PC.",
     "Переглядай і завантажуй вибрані матеріали на телефоні. Залиш Studio запущеною на цьому ПК."],
@@ -255,8 +264,15 @@ function controls() {
   $("join").disabled = !canJoin();
 }
 
+let requestId = "";
 function render() {
   const linked = active();
+  const nextId = linked && status?.trust?.request || "";
+  if (nextId !== requestId) $("deviceCode").value = "";
+  requestId = nextId;
+  $("deviceGate").hidden = !requestId;
+  $("deviceState").hidden = !linked || !status?.trust || !!requestId;
+  $("deviceState").textContent = t(status?.trust?.trusted ? "deviceTrusted" : "deviceWait");
   $("state").textContent = t(preparing ? "preparing" : busy ? "connecting" : status?.state || "off");
   $("website").hidden = linked || !webSupported();
   $("pilotPanel").hidden = !status || (linked && !!status.remote);
@@ -354,7 +370,28 @@ $("website").oninput = e => {
   if (e.target !== $("webConsent")) $("webConsent").checked = false;
   controls();
 };
+async function confirmDevice(reject) {
+  if (busy || !requestId || !active()) return;
+  const code = reject ? "" : $("deviceCode").value.replace(/[ -]/g,"").toLowerCase();
+  if (!reject && !/^[a-f0-9]{16}$/.test(code)) {
+    $("deviceCode").focus();
+    return;
+  }
+  busy = true;
+  revision++;
+  $("deviceCode").value = "";
+  try {
+    await call("authorize-phone", {id:status.id,request:requestId,code});
+    failure = "";
+  } catch { failure = "deviceFailed"; }
+  try { status = await call("status"); } catch { failure = "error.unavailable"; }
+  busy = false;
+  render();
+}
+$("deviceForm").onsubmit = event => {event.preventDefault();return confirmDevice(false);};
+$("rejectDevice").onclick = () => confirmDevice(true);
 function hideSecrets() {
+  $("deviceCode").value = "";
   phone.clear();
   $("ticket").value = $("code").value = "";
   $("webConsent").checked = $("consent").checked = false;

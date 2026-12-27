@@ -9,6 +9,7 @@ import secrets
 from threading import Event, Lock, Thread
 
 from peer_library import PeerLibrary
+from peer_trust import PhoneTrust
 from peer_media import MediaLibrary
 from peer_previews import PreviewStore
 from project_core import WorkspaceError
@@ -58,6 +59,7 @@ class DesktopLink:
         self.remote = origin == REMOTE
         self.relay_host = (REMOTE_RELAY if self.remote else _relay_host()) if mobile else None
         self._invite = None
+        self.trust = PhoneTrust() if mobile else None
         self.id = secrets.token_hex(16)
         self.library = library
         self.account = account
@@ -198,6 +200,8 @@ class DesktopLink:
                     break
                 if self.stopped.is_set():
                     break
+                if self.trust:
+                    options["trust"] = self.trust
                 peer = peer_class(self.library, self.stopped, **options)
                 try:
                     answer = await asyncio.wait_for(peer.answer(event["sdp"]), 10)
@@ -241,6 +245,14 @@ class HubVideos:
             if body.get("confirm") is not True or set(body) != {"confirm"}:
                 raise WorkspaceError("Confirm the optional installation.", "denied", 403)
             return peer_setup.prepare()
+        if action == "authorize-phone":
+            with self.lock:
+                target = self.link
+                if (set(body) != {"id", "request", "code"} or not target or target.stopped.is_set()
+                        or target.id != body["id"] or not target.trust
+                        or not target.trust.decide(body["request"], body["code"])):
+                    raise WorkspaceError("Restart phone pairing.", "stale", 409)
+            return {"ok": True}
         if action == "invite":
             with self.lock:
                 target = self.link
@@ -311,6 +323,7 @@ class HubVideos:
             link = self.link
             remote = bool(link and link.remote)
             return dict(origin=REMOTE if remote else self.origin, remote=remote, needsPackages=not peer_setup.ready(),
+                        trust=link.trust.status() if link and link.trust else None,
                         excluded=sorted(private), id=link.id if link else None, state=link.state if link else "off",
                         mobile=bool(link and link.relay_host),
                         tracks=bool(link and link.library.tracks), games=bool(link and link.library.games),

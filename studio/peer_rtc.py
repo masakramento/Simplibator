@@ -17,6 +17,7 @@ for package in (("studio-peer-packages",) if portable else ("studio-phone-packag
     if str(path) not in sys.path and path.is_dir() and path.resolve() == path:
         sys.path.append(str(path))
 
+from peer_trust import fingerprint
 from aiortc import RTCConfiguration, RTCIceTransportPolicy, RTCPeerConnection, RTCSessionDescription
 
 
@@ -54,7 +55,9 @@ def relay_sdp(sdp, relay_ip):
 
 
 class VideoPeer:
-    def __init__(self, library, stopped, *, ice_servers=()):
+    def __init__(self, library, stopped, *, ice_servers=(), trust=None):
+        self.trust = trust
+        self.phone = self.desktop = self.confirmation = None
         self.library = library
         self.stopped = stopped
         self.ice_servers = list(ice_servers)
@@ -78,9 +81,15 @@ class VideoPeer:
                 raise ValueError("Invalid relay.")
             relay_ip = await asyncio.to_thread(socket.gethostbyname, match[1])
             sdp = relay_sdp(sdp, relay_ip)
+        if self.trust:
+            self.phone = fingerprint(sdp)
+            if sum(line.lower().startswith("a=fingerprint:") for line in sdp.splitlines()) != 1:
+                raise ValueError("Ambiguous phone certificate.")
         await self.pc.setRemoteDescription(RTCSessionDescription(sdp=sdp, type="offer"))
         await self.pc.setLocalDescription(await self.pc.createAnswer())
         answer = self.pc.localDescription.sdp
+        if self.trust:
+            self.desktop = fingerprint(answer)
         return relay_sdp(answer, relay_ip) if self.ice_servers else answer
 
     def attach(self, channel):
@@ -107,6 +116,8 @@ class VideoPeer:
 
         @channel.on("close")
         def closed():
+            if self.trust:
+                self.trust.cancel(self.confirmation)
             if self.task:
                 self.task.cancel()
 
@@ -119,12 +130,28 @@ class VideoPeer:
             raise ConnectionError
         if self.transfer_epoch is not None and self.transfer_epoch != getattr(self.library, "epoch", None):
             raise ValueError("Selection changed.")
+        if self.trust and not self.trust.allowed(self.phone):
+            raise ConnectionError
         self.channel.send(value if isinstance(value, bytes) else json.dumps(value, ensure_ascii=False))
 
     async def respond(self, msg):
         try:
-            self.transfer_epoch = getattr(self.library, "epoch", None)
             request = json.loads(msg, object_pairs_hook=_unique)
+            if self.trust and not self.trust.allowed(self.phone):
+                if request != {"op": "list"} or not self.phone or not self.desktop:
+                    self.channel.close()
+                    return
+                self.confirmation = self.trust.begin(self.phone, self.desktop)
+                if self.confirmation:
+                    self.channel.send('{"type":"authorize-device"}')
+                    while self.trust.waiting(self.confirmation):
+                        if self.closed or self.stopped.is_set() or self.channel.readyState != "open":
+                            return
+                        await asyncio.sleep(.2)
+                    if not self.trust.allowed(self.phone) or self.stopped.is_set() or self.closed:
+                        self.channel.close()
+                        return
+            self.transfer_epoch = getattr(self.library, "epoch", None)
             if request == {"op": "list"}:
                 await self.send({"type": "begin"})
                 for item in await asyncio.to_thread(self.library.list):
@@ -164,6 +191,8 @@ class VideoPeer:
 
     async def close(self):
         self.closed = True
+        if self.trust:
+            self.trust.cancel(self.confirmation)
         if self.task:
             self.task.cancel()
             await asyncio.gather(self.task, return_exceptions=True)

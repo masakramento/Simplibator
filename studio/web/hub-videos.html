@@ -102,6 +102,18 @@
         </form>
         </details>
         <div id="linked" hidden>
+          <section id="deviceGate" hidden>
+            <h3 data-i18n="deviceGate"></h3>
+            <p data-i18n="deviceCheck"></p>
+            <form id="deviceForm">
+              <label><span data-i18n="deviceLabel"></span>
+                <input id="deviceCode" type="text" autocomplete="off" spellcheck="false" maxlength="24" dir="ltr" placeholder="ABCD E123 4567 89AB" required>
+              </label>
+              <button class="action action-primary" data-i18n="allowDevice"></button>
+              <button id="rejectDevice" class="action action-secondary" type="button" data-i18n="rejectDevice"></button>
+            </form>
+          </section>
+          <p id="deviceState" role="status" hidden></p>
           <p id="owner"></p>
           <p id="session"></p>
           <p id="permissions" hidden></p>

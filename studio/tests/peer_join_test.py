@@ -242,6 +242,22 @@ class JoinTests(unittest.TestCase):
         self.assertEqual(result["projects"], self.body["projects"])
         self.assertNotIn(self.body["code"], json.dumps(result))
 
+    def test_phone_decision_requires_local_origin_and_live_link(self):
+        state = self.call("connect", **self.body)
+        gate = self.hub.link.trust
+        request = gate.begin("01"*32,"02"*32)
+        args = dict(id=state["id"],request=request,code="")
+        self.handler.headers.replace_header("Origin", "https://example.invalid")
+        with self.assertRaises(WorkspaceError):
+            self.call("authorize-phone", **args)
+        self.handler.headers.replace_header("Origin", "http://127.0.0.1:8191")
+        with self.assertRaises(WorkspaceError):
+            self.call("authorize-phone", **(args | {"id":"old"}))
+        self.assertTrue(gate.waiting(request))
+        with self.assertRaises(WorkspaceError):
+            self.call("authorize-phone", **args)
+        self.assertFalse(gate.waiting(request))
+
     def test_invite_requires_current_remote_link_and_fresh_consent(self):
         with self.assertRaises(WorkspaceError):
             self.call("invite", id="old", confirm=True)
