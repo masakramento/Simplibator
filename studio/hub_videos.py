@@ -8,7 +8,7 @@ import re
 import secrets
 from threading import Event, Lock, Thread
 
-from peer_library import PeerLibrary
+from peer_library import PeerLibrary, _private_projects
 from peer_trust import PhoneTrust
 from peer_media import MediaLibrary
 from peer_previews import PreviewStore
@@ -211,22 +211,6 @@ class DesktopLink:
         finally:
             if peer:
                 await peer.close()
-
-
-def _private_projects(workspaces):
-    # Optional local operator exclusion list. The network has no setter.
-    path = workspaces.root / ".hub-private-projects"
-    if not os.path.lexists(path):
-        return set()
-    try:
-        if path.resolve(strict=True) != path.absolute() or not path.is_file() or path.stat().st_size > 65536:
-            raise ValueError
-        blocked = set(path.read_text(encoding="ascii").splitlines())
-        if not blocked or not all(re.fullmatch(r"legacy|[0-9a-f]{32}", uid) for uid in blocked):
-            raise ValueError
-        return blocked
-    except (ValueError, OSError) as exc:
-        raise WorkspaceError("Check the local exclusion list.", "denied", 403) from exc
 
 
 class HubVideos:

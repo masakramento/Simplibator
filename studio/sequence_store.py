@@ -86,9 +86,24 @@ def _song(song, source):
             _require(isinstance(filename, str) and AUDIO.fullmatch(filename))
             if filename not in lengths:
                 lengths[filename] = source(filename)[1]
-            # Offset is in seconds. Allow the same 1 ms resampling tolerance as the editor.
+            # Offset is in seconds. Allow a 5 ms silent tail for resampling and codec rounding, as in the editor.
             _require(clip["offset"] < lengths[filename])
-            _require(clip["offset"] + clip["duration"] * 60 / song["bpm"] <= lengths[filename] + .001)
+            _require(clip["offset"] + clip["duration"] * 60 / song["bpm"] <= lengths[filename] + .005 + 1e-12)
+
+
+def _import_pcm(data):
+    """Strip a bounded FFmpeg LIST/INFO tag before storage. Never alter sample bytes."""
+    if (56 <= len(data) <= MAX_AUDIO_BYTES and data[36:40] == b"LIST"
+            and data[44:48] == b"INFO" and int.from_bytes(data[4:8], "little") == len(data) - 8):
+        size = int.from_bytes(data[40:44], "little")
+        end = 44 + size + size % 2
+        if 4 <= size <= 65536 and end + 8 <= len(data) and data[end:end + 4] == b"data":
+            total = len(data) - (end - 36) - 8
+            header = data[:4] + struct.pack("<I", total) + data[8:36] + data[end:end + 8]
+            _wav(header, total + 8)
+            return header + memoryview(data)[end + 8:]
+    _wav(data[:HEADER.size], len(data))
+    return data
 
 
 def _wav(header, size):
@@ -180,7 +195,7 @@ class SequenceStore:
     def import_audio(self, data):
         if not isinstance(data, bytes):
             raise film_error("Upload a PCM WAV.", "sequence_audio", 422)
-        _wav(data[:HEADER.size], len(data))
+        data = _import_pcm(data)
         try:
             _check(self.assets, folder=True)
             filename = uuid4().hex + ".wav"

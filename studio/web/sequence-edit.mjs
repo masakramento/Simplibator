@@ -14,7 +14,10 @@ export function validate(song,buffers) {
   if(!song.tracks.length || song.tracks.length>32 || song.beats>1024 || lastBeat(song)>song.beats+1e-8 ||
      song.tracks.reduce((c,t)=>c+t.notes.length,0)>20000) throw Error("capacity");
   for(const t of song.tracks) for(const c of t.clips) {
-    if(c.offset<0 || c.duration<=0 || c.offset+c.duration*60/song.bpm>buffers.get(c.file).duration+.001)
+    // Playback ends at the last available sample. Match the server's 5 ms tolerance.
+    const available=buffers.get(c.file)?.duration;
+    if(!Number.isFinite(available) || c.offset<0 || c.offset>=available || c.duration<=0 ||
+       c.offset+c.duration*60/song.bpm>available+.005+1e-12)
       throw Error("source");
   }
 }

@@ -39,3 +39,16 @@ test("full composition resets only the current arrangement",()=>{
   assert.equal(draft.tracks[0].instrument,"audio");assert.equal(original.tracks[0].instrument,"drums");
   validate(draft,new Map([["new",{duration:16}]]));
 });
+
+test("allow only a small silent audio tail and never an empty source",()=>{
+  const song=blank("Timing"),t=channel("audio","Voice");
+  song.tracks=[t];
+  const buffers=new Map([["source",{duration:1}]]);
+  t.clips=[clip("source",0,2.01)];
+  validate(song,buffers);
+  t.clips[0].duration=2.012;
+  assert.throws(()=>validate(song,buffers),/source/);
+  t.clips[0].offset=1;
+  t.clips[0].duration=.001;
+  assert.throws(()=>validate(song,buffers),/source/);
+});

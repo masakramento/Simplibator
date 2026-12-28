@@ -45,6 +45,23 @@ class PersonalTests(unittest.TestCase):
         self.handler.headers["Origin"] = "http://127.0.0.1:8190"
         self.request = dict(projects=[self.film.id], confirm=True, account="test", code="x"*32)
 
+    def test_current_exclusions_override_a_previously_selected_library(self):
+        library = PeerLibrary(self.ws, (self.film.id, self.other.id))
+        self.assertEqual(library._catalog(self.film.id)[0].id, self.film.id)
+        new = self.ws.create("New", "film")
+        with self.assertRaises(WorkspaceError):
+            library._catalog(new.id)
+        path = self.ws.root / ".hub-private-projects"
+        path.write_text(self.film.id, encoding="ascii")
+        with self.assertRaises(WorkspaceError):
+            library._catalog(self.film.id)
+        self.assertEqual(library._catalog(self.other.id)[0].id, self.other.id)
+        with self.assertRaises(WorkspaceError):
+            self.hub.handle(self.handler, "connect", self.request)
+        path.write_text("invalid", encoding="ascii")
+        with self.assertRaises(WorkspaceError):
+            library._catalog(self.other.id)
+
     def test_require_local_admin_scope_and_exact_origin(self):
         def denied():
             with self.assertRaises(WorkspaceError):

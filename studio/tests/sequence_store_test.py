@@ -95,6 +95,30 @@ class SequenceTests(unittest.TestCase):
         self.assertEqual(self.call(self.a, "load"), first)
         self.assertEqual(self.save(song(), 1)["revision"], 2)
 
+    def test_ffmpeg_info_is_removed_without_changing_samples(self):
+        data = pcm()[:-4] + b"\x10\x20\x30\x40"
+        tag = b"LIST" + (18).to_bytes(4, "little") + b"INFOISFT" + (6).to_bytes(4, "little") + b"local\0"
+        raw = data[:4] + (len(data) + len(tag) - 8).to_bytes(4, "little") + data[8:36] + tag + data[36:]
+        name = self.a.import_audio(raw)["file"]
+        self.assertEqual(self.a.audio_path(name).read_bytes(), data)
+        with self.assertRaises(WorkspaceError):
+            self.b.audio_path(name)
+        for bad in (raw[:-1], raw[:40] + bytes(4) + raw[44:], raw.replace(b"INFO", b"XXXX"),
+                    raw[:40] + (2**32-1).to_bytes(4, "little") + raw[44:]):
+            with self.assertRaises(WorkspaceError):
+                self.a.import_audio(bad)
+
+    def test_small_audio_tail_keeps_timeline_and_rejects_larger_errors(self):
+        value = song()
+        attach(value, self.a.import_audio(pcm())["file"])
+        event = value["tracks"][-1]["clips"][0]
+        event["duration"] = 1.51
+        self.assertEqual(self.save(value)["song"], value)
+        event["duration"] = 1.512
+        with self.assertRaises(WorkspaceError):
+            self.save(value, 1)
+        self.assertEqual(self.call(self.a, "load")["revision"], 1)
+
     def test_audio_is_local_and_names_are_opaque(self):
         data = pcm()
         filename = self.a.import_audio(data)["file"]
